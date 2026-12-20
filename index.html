@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en" class="gate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genma — performance marketing unit</title>
+<meta name="claude:search" content="A dark, scroll-driven 3D website prototype for the Genma performance marketing unit. Scrolling moves a camera through a noir interrogation den: a single lamp over an obsidian table, two question cards on the table that the camera zooms into one at a time, each flipping to its diagnosis, a sleeping pill bottle that many hands fight over until the pills spill and hands sneak in to steal them, three doors you walk up to one at a time, each verdict engraved on a metal plate on its door and a bullet that flies through the five-week process. The figure across the table wears a white fox mask. It also has client logos, a service menu, testimonials with black and white stills, a filterable work gallery, a story section with a portrait, FAQ and a sound toggle. Agency landing page, cinematic one-page site.">
+<style>
+:root{
+  --black:#000000;--bone:#F2EEE7;--signal-red:#FF3A26;--live-green:#3DDC84;
+  --stone-900:#0F0E0D;--stone-800:#1C1A18;--stone-700:#2E2B28;--stone-500:#8F8A82;--stone-400:#6A655E;--stone-200:#D8D3C9;--stone-100:#E7E2D9;
+  --red-hover:#FF5C4A;--red-pressed:#DB2A17;--red-deep:#C4200E;--green-deep:#0F7A3D;
+  /* dark is the site default (Color Guidelines 05) */
+  --page:var(--black);--card:var(--stone-900);--raised:var(--stone-800);--border:var(--stone-700);
+  --text:var(--bone);--text-muted:var(--stone-500);--action:var(--signal-red);--on-action:var(--black);--link:var(--live-green);
+  --font-voice:"Genma Serif","Times New Roman",Times,serif;
+  --font-system:"Genma Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --pad:clamp(16px,4vw,48px);--max:1240px;
+  --badge:url("data:image/png;base64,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");
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--page);color:var(--text);font:400 16px/1.625 var(--font-system);overflow-x:clip}
+html{scroll-padding-top:72px}
+html.gate{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--bone);outline-offset:3px;border-radius:2px}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:500}
+.serif{font-family:var(--font-voice)}
+em{font-style:italic}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+html.nogl #gl{display:none}
+html.nogl body{background:radial-gradient(ellipse at 50% 20%,#2a2520,#000 60%) fixed}
+/* readable scrim on the reading side */
+.scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.25) 55%,rgba(0,0,0,0) 80%)}
+main,footer.site{position:relative;z-index:2}
+.wrap{width:min(var(--max),100%);margin:0 auto;padding:0 var(--pad)}
+section{position:relative;padding:clamp(96px,16vh,180px) 0}
+.lab{display:inline-flex;align-items:center;gap:8px;font:500 11px/16px var(--font-system);letter-spacing:.09em;text-transform:uppercase;background:var(--bone);color:var(--black);padding:3px 8px 2px;margin-bottom:22px}
+.lab::before{content:"✕";font-size:10px}
+.h1{font:500 clamp(42px,5.4vw,78px)/1.02 var(--font-voice);letter-spacing:-.02em;max-width:19ch}
+.h2{font:500 clamp(34px,4.6vw,60px)/1.04 var(--font-voice);letter-spacing:-.018em}
+.lead{font:400 clamp(18px,1.6vw,21px)/1.5 var(--font-voice);color:var(--text)}
+.muted{color:var(--text-muted)}
+.shadow{text-shadow:0 2px 24px rgba(0,0,0,.9)}
+.panel{background:rgba(15,14,13,.82);border:1px solid var(--border);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* buttons: Signal Red with Black label, one per screen */
+.cta{display:inline-flex;flex-direction:column;align-items:flex-start;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--action);color:var(--on-action);font:500 13px/1 var(--font-system);letter-spacing:.09em;text-transform:uppercase;transition:background .2s,transform .2s}
+.btn:hover{background:var(--red-hover)}
+.btn:active{background:var(--red-pressed);transform:translateY(1px)}
+.btn::after{content:"→";font-size:16px;letter-spacing:0}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--bone)}
+.cta small{font-size:13px;color:var(--text-muted);padding-left:4px}
+.cta.center{align-items:center}
+.cta.center small{padding:0}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 30%,#1c1a18,#000 62%);transition:opacity 1.1s,visibility 1.1s}
+#gate.out{opacity:0;visibility:hidden}
+.seal{width:96px;height:96px;margin:0 auto 28px;background:var(--bone);-webkit-mask:var(--badge) center/contain no-repeat;mask:var(--badge) center/contain no-repeat}
+#gate h1{font:500 clamp(56px,11vw,132px)/.95 var(--font-voice);letter-spacing:-.03em;margin:0}
+#gate p{color:var(--text-muted);margin:18px auto 34px;max-width:42ch}
+.gbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.gnote{margin-top:28px;font-size:13px;color:var(--stone-400)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--pad);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(0,0,0,.78);border-color:var(--stone-800);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:12px;min-height:44px;font:500 22px/1 var(--font-voice);letter-spacing:-.01em}
+.brand i{width:34px;height:34px;background:var(--bone);-webkit-mask:var(--badge) center/contain no-repeat;mask:var(--badge) center/contain no-repeat}
+.nav nav{display:flex;gap:26px;font:500 14px/1 var(--font-system)}
+.nav nav a{min-height:44px;display:inline-flex;align-items:center;color:var(--stone-200);transition:color .2s}
+.nav nav a:hover,.nav nav a.on{color:var(--bone)}
+.nav nav a.on{box-shadow:inset 0 -1px 0 var(--bone)}
+.nav .btn{min-height:44px;padding:0 20px}
+@media(max-width:900px){.nav nav{display:none}}
+@media(max-width:520px){.nav .btn{padding:0 14px;font-size:11px}.nav .btn::after{display:none}}
+
+/* hud */
+.hud{position:fixed;left:var(--pad);right:var(--pad);bottom:16px;z-index:9;display:flex;justify-content:space-between;align-items:center;font:500 12px/1 var(--font-system);color:var(--text-muted);pointer-events:none}
+.hud>*{pointer-events:auto}
+.hud .ch{display:flex;gap:10px;align-items:center;letter-spacing:.09em;text-transform:uppercase}
+.hud .ch b{color:var(--bone);font-weight:500;font-variant-numeric:tabular-nums}
+.hud .ch i{width:40px;height:1px;background:var(--stone-700);position:relative;overflow:hidden}
+.hud .ch i::after{content:"";position:absolute;inset:0;background:var(--bone);transform-origin:left;transform:scaleX(var(--p,0))}
+#snd{min-height:44px;padding:0 4px;color:var(--text-muted);letter-spacing:.09em;text-transform:uppercase;font-size:12px}
+#snd b{color:var(--bone);font-weight:500}
+@media(max-width:700px){.hud{left:0;right:0;bottom:0;padding:14px var(--pad) 4px;background:linear-gradient(transparent,#000 55%)}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:120px;padding-bottom:40px}
+.tagline{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font:500 15px/1.4 var(--font-system);margin-bottom:26px}
+.tagline span+span{border-left:1px solid var(--stone-500);padding-left:14px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px 64px;align-items:end;margin-top:28px}
+.hero .copy p{max-width:48ch;font-size:17px}
+.chain{display:flex;flex-wrap:wrap;gap:4px 12px;font:500 15px/1.6 var(--font-system);margin:22px 0 30px}
+.chain span:not(:last-child)::after{content:"✕";margin-left:12px;font-size:10px;color:var(--stone-500);vertical-align:2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,7vh,80px);border-top:1px solid var(--border)}
+.stats div{padding:22px 20px 0 0}
+.stats div+div{padding-left:20px;border-left:1px solid var(--border)}
+.stats b{display:block;font:700 clamp(36px,4vw,54px)/1 var(--font-system);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats b small{font:500 17px var(--font-system);letter-spacing:0;margin-left:6px}
+.stats span{display:block;margin-top:8px;color:var(--stone-200)}
+@media(max-width:820px){.hero .grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0;padding-left:0}.stats div{padding-bottom:20px}}
+
+/* river */
+.river{padding:30px 0 34px;border-block:1px solid var(--border);background:rgba(0,0,0,.65);overflow:hidden}
+.river h3{text-align:center;font:500 11px/16px var(--font-system);letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);margin-bottom:22px}
+.river h3::before,.river h3::after{content:"✕";margin:0 14px}
+.track{display:flex;width:max-content;gap:64px;animation:river 48s linear infinite}
+.river:hover .track{animation-play-state:paused}
+.track span{font:400 clamp(24px,2.6vw,34px)/1 var(--font-voice);color:var(--stone-200);white-space:nowrap}
+.track span:nth-child(odd){font-style:italic}
+@keyframes river{to{transform:translateX(-50%)}}
+
+/* diagnosis */
+.pair{display:flex;flex-direction:column;gap:clamp(40px,8vh,90px)}
+.pair .h2{max-width:20ch}
+.pair .r{align-self:flex-end;text-align:right}
+.answer{margin-top:clamp(70px,14vh,150px)}
+.answer .h2{text-align:center;margin-bottom:12px}
+.answer>p{text-align:center;color:var(--text-muted);margin-bottom:34px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;perspective:1600px}
+.flip{position:relative;display:block;width:100%;min-height:380px;text-align:left;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;padding:30px 30px 26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--border)}
+.front{background:var(--bone);color:var(--black)}
+.back{background:var(--stone-900);transform:rotateY(180deg)}
+.num{position:absolute;top:0;right:0;background:var(--black);color:var(--bone);font:700 14px/1 var(--font-system);padding:8px 14px}
+.front .num{background:var(--black)}
+.back .num{background:var(--bone);color:var(--black)}
+.front h3{font:500 clamp(26px,2.6vw,34px)/1.15 var(--font-voice);letter-spacing:-.01em;max-width:18ch;margin-top:20px}
+.front .tap{margin-top:auto;display:flex;align-items:center;gap:10px;font:500 13px var(--font-system);color:var(--stone-400)}
+.front .tap::before{content:"";width:28px;height:1px;background:currentColor}
+.back p{font-size:16px;color:var(--stone-200)}
+.back .dx{margin-top:auto;padding-top:20px;border-top:1px solid var(--border)}
+.back .dx b{display:block;font:500 11px/16px var(--font-system);letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px}
+.back .dx span{font:500 19px/1.4 var(--font-voice);color:var(--bone)}
+@media(max-width:820px){.cards{grid-template-columns:1fr}.flip{min-height:430px}}
+/* origin: the copy holds still while the hands fight over the pill bottle */
+#origin{min-height:210vh}
+#origin .two{position:sticky;top:clamp(90px,22vh,240px)}
+/* the camera zooms in on each question card */
+.qz{position:relative;height:340vh;margin-top:clamp(40px,8vh,90px)}
+.qstick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:clamp(70px,10vh,96px) 0 clamp(20px,4vh,36px);pointer-events:none}
+.qstick .h2{margin:0;font-size:clamp(28px,3.4vw,46px)}
+.qtap{position:absolute;left:50%;top:50%;width:min(43vh,86vw);aspect-ratio:.72;transform:translate(-50%,-50%);pointer-events:auto;background:transparent;border:0;cursor:pointer}
+.qtap[hidden]{display:none}
+.qtap:focus-visible{outline:2px solid var(--bone);outline-offset:8px}
+.qbar{display:flex;align-items:center;gap:8px;pointer-events:auto}
+.qbar button{min-height:44px;min-width:56px;padding:0 16px;border:1px solid var(--border);font:500 12px/1 var(--font-system);letter-spacing:.09em;color:var(--text-muted);background:rgba(0,0,0,.6);transition:all .3s}
+.qbar button.on{color:var(--black);background:var(--bone);border-color:var(--bone)}
+.qhint{margin-left:10px;font:500 12px/1 var(--font-system);letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);text-shadow:0 2px 12px #000}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.qz .cards{display:none}
+html.nogl .qz{height:auto}
+html.nogl .qstick{position:static;height:auto;padding:0;display:block;text-align:center}
+html.nogl .qtap,html.nogl .qbar{display:none}
+html.nogl .qz .cards{display:grid;margin-top:34px}
+
+/* origin */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.two .copy p{max-width:44ch;margin:24px 0 34px;font-size:17px;color:var(--stone-200)}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+
+/* leak */
+.leak .h2.r{text-align:right;margin-left:auto;max-width:22ch}
+.leak .body{max-width:48ch;margin-top:clamp(140px,30vh,300px)}
+.leak .body p{font-size:17px;color:var(--stone-200)}
+.leak .body .h2{margin-top:30px;max-width:20ch}
+
+/* inventory */
+.inv-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:end}
+.inv-top p{font-size:17px;color:var(--stone-200);max-width:52ch}
+.racks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:clamp(60px,10vh,100px) 0 54px}
+/* the camera walks rack to rack; the bar picks one, the rack itself reveals its menu */
+.rz{position:relative;height:460vh;margin-top:clamp(30px,6vh,70px)}
+.rstick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 0 clamp(20px,4vh,36px);pointer-events:none}
+.rtap{position:absolute;left:50%;top:48%;width:min(36vh,80vw);height:84vh;transform:translate(-50%,-50%);pointer-events:auto;background:transparent;border:0;cursor:pointer}
+.rtap[hidden]{display:none}
+.rtap:focus-visible{outline:2px solid var(--bone);outline-offset:8px}
+.rbar{flex-wrap:wrap;justify-content:center;max-width:94vw}
+.rbar .qhint{flex-basis:100%;text-align:center;margin:8px 0 0}
+.rz .racks{display:none}
+html.nogl .rz{height:auto}
+html.nogl .rstick{display:none}
+html.nogl .rz .racks{display:grid}
+.rack{position:relative;text-align:left;border:1px solid var(--border);background:rgba(15,14,13,.86);overflow:hidden;transition:border-color .3s,transform .4s}
+.rack h3{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 18px;font:500 15px/1 var(--font-system);letter-spacing:.09em;text-transform:uppercase;background:var(--black);border-bottom:1px solid var(--border)}
+.rack h3 span{font:400 13px var(--font-system);letter-spacing:0;color:var(--text-muted);text-transform:none}
+.rack ul{list-style:none;margin:0;padding:6px 20px 14px}
+.rack li{padding:11px 0;border-bottom:1px solid var(--border);font-size:15px;color:var(--stone-200);transform:translateX(-6px);opacity:.35;transition:opacity .35s,transform .35s,color .35s}
+.rack li:last-child{border:0}
+.rack:hover,.rack:focus-within,.rack.on{border-color:var(--stone-200);transform:translateY(-4px)}
+.rack:hover li,.rack:focus-within li,.rack.on li{opacity:1;transform:none;color:var(--bone)}
+.rack li:nth-child(2){transition-delay:.04s}.rack li:nth-child(3){transition-delay:.08s}.rack li:nth-child(4){transition-delay:.12s}.rack li:nth-child(5){transition-delay:.16s}
+.inv-hint{font-size:13px;color:var(--text-muted);margin-top:-36px;margin-bottom:44px}
+@media(max-width:980px){.racks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.inv-top{grid-template-columns:1fr}}
+@media(max-width:560px){.racks{grid-template-columns:1fr}}
+@media(hover:none){.rack li{opacity:1;transform:none}}
+
+/* oath / verdicts: the client stands, turns, and the camera walks to each door to read the plate cut into it */
+.oath{padding:0;height:470vh}
+.stick{position:sticky;top:0;height:100vh;padding:clamp(84px,12vh,110px) 0 clamp(20px,4vh,36px);pointer-events:none}
+.stick>.wrap{height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.oath .head{text-align:center;transition:opacity .5s,transform .5s}
+.oath.zoom .head{opacity:0;transform:translateY(-12px)}
+.oath .head .h2{max-width:18ch;margin:0 auto}
+.oath .head p{max-width:56ch;margin:20px auto 0;color:var(--stone-200)}
+.oath .foot{display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:auto}
+.doors{flex-wrap:wrap;justify-content:center;max-width:94vw}
+.doors .qhint{flex-basis:100%;text-align:center;margin:8px 0 0}
+.verdicts{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.verdict{padding:30px 32px}
+.verdict .k{font:500 11px/16px var(--font-system);letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px}
+.verdict .k b{color:var(--bone);font-weight:500}
+.verdict h3{font:500 clamp(26px,3vw,38px)/1.1 var(--font-voice);letter-spacing:-.012em;margin-bottom:14px}
+.verdict p{color:var(--stone-200);font-size:15.5px}
+.oath .cta{opacity:0;pointer-events:none;transition:opacity .6s}
+.oath .cta.on{opacity:1;pointer-events:auto}
+html.nogl .oath{height:auto;padding:clamp(96px,16vh,180px) 0}
+html.nogl .stick{position:static;height:auto;padding:0}
+html.nogl .stick>.wrap{display:block}
+html.nogl .doors{display:none}
+html.nogl .oath.zoom .head{opacity:1;transform:none}
+html.nogl .verdicts{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:grid;gap:16px;max-width:720px;margin:30px auto 0}
+html.nogl .oath .foot{margin-top:26px}
+html.nogl .oath .cta{opacity:1;pointer-events:auto}
+
+/* process */
+.proc-head{text-align:center;margin-bottom:clamp(50px,8vh,90px)}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.steps{display:flex;flex-direction:column;gap:18vh;padding:12vh 0 20vh}
+.step{padding:26px 28px;border:1px solid var(--border);background:rgba(15,14,13,.8);transition:border-color .4s,opacity .4s;opacity:.45}
+.step.on{opacity:1;border-color:var(--stone-200)}
+.step h3{font:500 22px/1.2 var(--font-system);letter-spacing:-.01em;margin-bottom:10px}
+.step h3 span{color:var(--text-muted);font-weight:400}
+.step p{color:var(--stone-200)}
+.show{position:sticky;top:18vh;height:64vh;display:flex;flex-direction:column;justify-content:space-between;padding:30px;border:1px solid var(--border);background:rgba(0,0,0,.35)}
+.show .wk{font:500 11px/16px var(--font-system);letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted)}
+.show .nm{font:400 clamp(64px,8vw,120px)/.95 var(--font-voice);font-style:italic;letter-spacing:-.03em}
+.show .ln{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.show .ln i{height:2px;background:var(--stone-700);position:relative;overflow:hidden}
+.show .ln i::after{content:"";position:absolute;inset:0;background:var(--signal-red);transform-origin:left;transform:scaleX(var(--f,0));transition:transform .3s}
+.show .ln+div{display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-top:10px}
+@media(max-width:820px){.proc{grid-template-columns:1fr}.show{display:none}.steps{gap:16px;padding:0}.step{opacity:1}}
+
+/* trophies */
+.center-head{text-align:center;max-width:760px;margin:0 auto clamp(44px,7vh,70px)}
+.center-head p{margin-top:16px;color:var(--stone-200)}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.quote{display:flex;flex-direction:column}
+.vid{aspect-ratio:4/3;display:grid;place-items:center;align-content:center;gap:12px;background:var(--stone-800);border-bottom:1px solid var(--border);color:var(--text-muted);font-size:13px}
+.vid::before{content:"\25B6";display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid var(--stone-500);color:var(--bone);font-size:15px;padding-left:3px}
+.vid b{font:400 22px/1 var(--font-voice);color:var(--bone);font-style:italic}
+.quote blockquote{margin:0;padding:24px 24px 8px;font:400 18px/1.5 var(--font-voice)}
+.quote cite{display:block;padding:12px 24px 24px;margin-top:auto;font:500 13px/1.4 var(--font-system);font-style:normal;color:var(--stone-200)}
+.quote cite span{display:block;color:var(--text-muted);font-weight:400}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}.vid{aspect-ratio:16/7}}
+
+/* exhibition */
+.ex-head .h2{max-width:24ch}
+.ex-head p{margin-top:20px;color:var(--stone-200)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:34px 0 14px}
+.tabs button{min-height:48px;border:1px solid var(--border);background:rgba(0,0,0,.7);font:500 13px/1 var(--font-system);letter-spacing:.09em;text-transform:uppercase;color:var(--stone-200);transition:all .25s}
+.tabs button:hover{border-color:var(--stone-200)}
+.tabs button[aria-pressed=true]{background:var(--bone);color:var(--black);border-color:var(--bone)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;border:1px solid var(--border);background:rgba(15,14,13,.9);animation:rise .5s both}
+.tile .art{aspect-ratio:16/10;display:flex;align-items:flex-end;padding:18px;background:var(--stone-800);position:relative;overflow:hidden}
+.tile .art span{font:400 clamp(26px,2.6vw,36px)/1 var(--font-voice);font-style:italic;letter-spacing:-.01em;position:relative}
+.tile .art::before{content:attr(data-m);position:absolute;right:-6px;top:-24px;font:500 170px/1 var(--font-voice);color:var(--stone-700);opacity:.55}
+.tile .meta{padding:16px 18px 18px}
+.tile .meta b{display:block;font:500 16px/1.35 var(--font-system)}
+.tile .meta span{display:block;color:var(--text-muted);font-size:14px;margin-top:4px}
+.tile .meta i{display:inline-block;margin-top:12px;font:500 11px/16px var(--font-system);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--stone-200);border:1px solid var(--border);padding:2px 8px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.ex-note{font-size:13px;color:var(--text-muted);margin-top:14px}
+.ex .cta{margin-top:50px}
+@media(max-width:980px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.gallery{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* deal */
+.deal .copy p{font-size:17px;color:var(--stone-200);max-width:52ch;margin-top:18px}
+.deal .copy p.big{font:500 22px/1.4 var(--font-voice);color:var(--bone)}
+.photo{aspect-ratio:4/5;position:relative;display:grid;place-items:center;background:linear-gradient(160deg,#2e2b28,#0f0e0d 70%);border:1px solid var(--border);overflow:hidden;filter:grayscale(1)}
+.photo b{font:400 clamp(120px,16vw,220px)/1 var(--font-voice);font-style:italic;color:var(--stone-700);letter-spacing:-.05em}
+.photo span{position:absolute;left:16px;bottom:14px;right:16px;font-size:12px;color:var(--stone-500)}
+.deal .cta{margin-top:34px}
+
+/* headman */
+.headman .row{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.headman .q{font:400 clamp(60px,10vw,150px)/.95 var(--font-voice);letter-spacing:-.03em;margin:0}
+.headman .row .cta{align-items:flex-end}
+.headman .row .cta small{padding:0}
+@media(max-width:760px){.headman .row{flex-direction:column;align-items:flex-start}.headman .row .cta{align-items:flex-start}}
+.book-note{margin-top:14px;font-size:13px;color:var(--text-muted);min-height:20px}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:40px;margin-top:clamp(90px,14vh,150px);text-align:left}
+.faq .h2{font-size:clamp(28px,3vw,40px);max-width:13ch}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qa div{padding:24px;border:1px solid var(--border);background:rgba(15,14,13,.88)}
+.qa h3{font:500 18px/1.3 var(--font-system);margin-bottom:10px}
+.qa p{color:var(--stone-200);font-size:15px}
+@media(max-width:900px){.faq{grid-template-columns:1fr}}
+@media(max-width:600px){.qa{grid-template-columns:1fr}}
+
+/* footer */
+footer.site{padding:clamp(120px,22vh,220px) 0 90px;text-align:center}
+footer.site .end{font:400 clamp(30px,4.4vw,60px)/1.1 var(--font-voice);font-style:italic;letter-spacing:-.015em}
+footer.site .dg{font:700 clamp(54px,11vw,170px)/.9 var(--font-system);letter-spacing:-.04em;margin-top:18px}
+footer.site .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:clamp(70px,12vh,120px);padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--text-muted);text-align:left}
+footer.site .row nav{display:flex;flex-wrap:wrap;gap:20px}
+footer.site .row a{min-height:44px;display:inline-flex;align-items:center;color:var(--link)}
+footer.site .row a:hover{text-decoration:underline}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+
+/* photographs */
+.vid{position:relative;background:#000 center/cover no-repeat;overflow:hidden;isolation:isolate}
+.vid::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.72))}
+.vid em{position:absolute;right:10px;top:10px;font:500 10px/1 var(--font-system);font-style:normal;letter-spacing:.06em;color:var(--stone-200);background:rgba(0,0,0,.55);padding:5px 7px}
+.tile .art{background:#000 center/cover no-repeat;isolation:isolate}
+.tile .art::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.82) 100%)}
+.tile .art::before{z-index:0;color:var(--bone);opacity:.09}
+.tile:hover .art{background-size:108%}
+.tile .art{transition:background-size .8s ease}
+.photo.real{display:block;filter:none;background:#0f0e0d;margin:0}
+.photo.real img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05)}
+.photo.real figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;font-size:12px;line-height:1.45;color:var(--stone-200);background:linear-gradient(180deg,transparent,rgba(0,0,0,.85))}
+.photo.real figcaption a{color:var(--stone-200);text-decoration:underline;text-underline-offset:2px}
+footer.site .credits{margin-top:28px;text-align:left;font-size:12px;line-height:1.6;color:var(--text-muted)}
+footer.site .credits summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--stone-200)}
+footer.site .credits ul{margin:6px 0 0;padding-left:18px;columns:2 320px;column-gap:40px}
+footer.site .credits li{break-inside:avoid;margin-bottom:6px}
+footer.site .credits a{color:var(--link)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<div id="gate" role="dialog" aria-label="Enter the site">
+  <div>
+    <div class="seal" aria-hidden="true"></div>
+    <h1>Genma</h1>
+    <p>Performance marketing unit. Pull up a chair. The lamp is already on.</p>
+    <div class="gbtns">
+      <button class="btn" data-sound="1">Enter with sound</button>
+      <button class="btn ghost" data-sound="0">Enter muted</button>
+    </div>
+    <div class="gnote">Prototype · scroll to move through the den</div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Genma, back to top"><i aria-hidden="true"></i>Genma</a>
+  <nav aria-label="Sections">
+    <a href="#inventory">Inventory</a>
+    <a href="#process">Process</a>
+    <a href="#exhibition">Exhibition</a>
+    <a href="#trophies">Trophies</a>
+    <a href="#origin">Origin</a>
+  </nav>
+  <a class="btn ghost" href="#headman">Speak with the headman</a>
+</header>
+
+<div class="hud" aria-hidden="false">
+  <div class="ch" aria-live="polite"><b id="hn">01</b><i id="hp"></i><span id="hc">Confession</span></div>
+  <button id="snd" aria-pressed="false">Sound <b>off</b></button>
+</div>
+
+<main>
+  <!-- 01 HERO -->
+  <section class="hero" id="top" data-ch="Confession">
+    <div class="wrap shadow">
+      <div class="tagline"><span>performance marketing unit</span><span>DTC ✕ B2B ✕ SaaS</span></div>
+      <h1 class="h1">Your customers have the answers to generate more sales than <em>you can handle.</em></h1>
+      <div class="grid">
+        <div></div>
+        <div class="copy">
+          <p>Genma makes them confess. We pry out their deepest fears, darkest secrets, and primal desires too controversial to name. Then, we turn those confessions into calculated mind-control operations disguised as “marketing”.</p>
+          <div class="chain"><span>validation</span><span>branding</span><span>advertising</span><span>funnels</span><span>scale</span></div>
+          <div class="cta"><a class="btn" href="#headman">Uncover their secrets</a><small>30-min strategy call • Costs $0</small></div>
+        </div>
+      </div>
+      <div class="stats" id="stats">
+        <div><b data-n="572">0</b><span>predators created</span></div>
+        <div><b data-n="656">0</b><span>sales engines built</span></div>
+        <div><b data-n="176">0</b><span>visual identities crafted</span></div>
+        <div><b><span data-n="6" style="display:inline;margin:0;color:inherit">0</span><small>years disrupting</small></b><span>US, EU, AU markets</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="river" aria-label="Clients">
+    <h3>Predators in our den</h3>
+    <div class="track" id="track"></div>
+  </div>
+
+  <!-- 02 DIAGNOSIS -->
+  <section id="diagnosis" data-ch="Diagnosis">
+    <div class="wrap">
+      <div class="pair shadow">
+        <h2 class="h2 reveal">When sales stall, everybody blames the copy and the creatives.</h2>
+        <h2 class="h2 r reveal">Most times, the real problem isn’t even <em>your marketing strategy.</em></h2>
+      </div>
+      <div class="answer qz" id="qz">
+        <div class="qstick">
+          <h2 class="h2 shadow">Answer the question.</h2>
+          <button class="qtap" id="qtap" type="button" hidden aria-pressed="false"><span class="sr" id="qsr" aria-live="polite"></span></button>
+          <div class="qbar">
+            <button type="button" data-c="0" aria-label="Go to question 01">01</button>
+            <button type="button" data-c="1" aria-label="Go to question 02">02</button>
+            <span class="qhint" id="qhint">Scroll to read the cards</span>
+          </div>
+        </div>
+        <div class="cards">
+          <button class="flip" data-i="0" aria-pressed="false" aria-label="Question 01: Does acquiring a customer cost more than what you make per sale? Flip for the diagnosis.">
+            <div class="face front"><span class="num">01</span><h3>Does acquiring a customer cost more than what you make per sale?</h3><span class="tap">Tap to flip</span></div>
+            <div class="face back"><span class="num">01</span>
+              <p>If you’re averaging $100 per sale which costs $110 to generate, congrats. You’ve discovered an expensive way to lose money. More traffic won’t pay your rent. More A/B tests won’t split the Red Sea. Scaling will simply burn a hole in your wallet so deep you could see Satan grilling sausages from the underworld.</p>
+              <div class="dx"><b>Diagnosis</b><span>Your unit economics is broken. Fix it before scaling. Kill your darling and start afresh.</span></div>
+            </div>
+          </button>
+          <button class="flip" data-i="1" aria-pressed="false" aria-label="Question 02: Are you solving a problem people would gladly pay to solve? Flip for the diagnosis.">
+            <div class="face front"><span class="num">02</span><h3>Are you solving a problem people would gladly pay to solve?</h3><span class="tap">Tap to flip</span></div>
+            <div class="face back"><span class="num">02</span>
+              <p>How do you know your offer’s attractive enough for prospects to throw money at you? Have you interviewed customers on what they think of your solution? Did you ask (not guess) why they chose you instead of your competitors? What needs to happen for them to stop buying from you?</p>
+              <div class="dx"><b>Diagnosis</b><span>If you don’t know what makes people buy, you’re guessing. Guessing is expensive.</span></div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ORIGIN -->
+  <section id="origin" data-ch="Origin">
+    <div class="wrap two">
+      <div class="copy shadow reveal">
+        <div class="lab">Origin</div>
+        <h2 class="h2">Be the reason your competitors sleep <em>with one eye open.</em></h2>
+        <p>Agency on paper, operating as a syndicate of Asia’s most lethal agent provocateurs, Genma is the performance unit behind the planet’s most dangerous enterprises.</p>
+        <div class="cta"><a class="btn" href="#headman">Walk into the den</a></div>
+      </div>
+      <div aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 04 THE LEAK -->
+  <section class="leak" id="leak" data-ch="The leak">
+    <div class="wrap shadow">
+      <h2 class="h2 r reveal">You can’t fix a leak you’ve misdiagnosed. Agencies secretly hope <em>you never find it.</em></h2>
+      <div class="body reveal">
+        <p>Agencies don’t want you to find out the truth. They’re delighted to keep scaling your ad spend, filling your calendar with billable hours dressed as strategy calls, shackling you to a retainer, and churning increasingly costly creative.</p>
+        <h2 class="h2">Only one person gets rich when you hire a marketing agency. <em>It’s not you.</em></h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 INVENTORY -->
+  <section id="inventory" data-ch="Inventory">
+    <div class="wrap">
+      <div class="inv-top shadow reveal">
+        <div><div class="lab">Inventory</div><h2 class="h2">Manipulating humans to <em>buy from you.</em></h2></div>
+        <p>Messaging that’s stickier than wet cement. Ads that make your competitors beg for mercy. Design that burns into retinas. Pitch decks that provoke bidding wars. Funnels that flip wallets open. Copy that sells AAA5 wagyu to PETA activists. Campaigns that create diehard addicts. Billboards that grab more eyeballs than Marilyn Monroe on the Walk of Fame. And tons of classified shit below our belt, it’d be illegal to drop our pants any lower.</p>
+      </div>
+      <div class="rz" id="rz">
+        <div class="rstick">
+          <button class="rtap" id="rtap" type="button" hidden aria-pressed="false"><span class="sr" id="rsr" aria-live="polite"></span></button>
+          <div class="qbar rbar" id="rbar"></div>
+        </div>
+        <div class="racks" id="racks"></div>
+      </div>
+      <div class="cta center" style="display:flex"><a class="btn" href="#headman">Uncover their secrets</a><small>30-min strategy call • Costs $0</small></div>
+    </div>
+  </section>
+
+  <!-- 06 SWORN OATH -->
+  <section class="oath" id="oath" data-ch="Sworn oath">
+    <div class="stick">
+      <div class="wrap">
+        <div class="head shadow">
+          <div class="lab">Sworn oath</div>
+          <h2 class="h2">We won’t take your money if we can’t <em>multiply it.</em></h2>
+          <p>Here’s what’s going to happen. There are three possible paths you’ll take after your call with us. Only ONE earns you a place in our den.</p>
+        </div>
+        <div class="verdicts">
+          <article class="verdict panel on"><div class="k">Verdict 01 ✕ <b>Denied</b></div><h3>Your business loses money on every sale.</h3><p>We investigate your ad accounts, email engines, value delivery mechanism, and CRM reports. You’ll receive a diagnosis of your unit economics and how to fix it. Scaling a business that bleeds cash is an express lane to bankruptcy. Come back after you’ve fixed your business model. For now, we part ways. Godspeed.</p></article>
+          <article class="verdict panel"><div class="k">Verdict 02 ✕ <b>Fix offer</b></div><h3>Your customers can still live without you.</h3><p>Product-market fit interviews on existing customers expose just how replaceable you are. We use those findings to sharpen your positioning, solidify your value ladder, and weaponize the points your customers admit had convinced them to BUY. We want at least 40% of customers telling us they’d be very disappointed if you disappeared tomorrow. Until then, spending on acquisition is simply burning cash to introduce people to a solution that hasn’t proved stickiness.</p></article>
+          <article class="verdict panel"><div class="k">Verdict 03 ✕ <b>Approved</b></div><h3>The economics make sense. Your customers won’t leave.</h3><p>We seize the sales engine under our command. From positioning messaging, and creative, to PPC ads, email, landing pages, and UI/UX, we build, run, test and scale winners at breakneck speed. We kill deadweights, redirect spend to winners, and rigorously test new offers, creatives, and angles until the numbers pay you back in multiples. The objective? ROI that makes your previous marketing spend look criminally misallocated.</p></article>
+        </div>
+        <div class="foot">
+          <div class="cta center" id="oathCta" style="display:flex"><a class="btn" href="#headman">Pick up the call</a><small>30-min strategy call • Costs $0</small></div>
+          <div class="qbar doors" aria-label="Doors">
+            <button type="button" data-v="0" aria-label="Go to door 01">Door 01</button><button type="button" data-v="1" aria-label="Go to door 02">Door 02</button><button type="button" data-v="2" aria-label="Go to door 03">Door 03</button><span class="qhint">Scroll to walk the doors</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 PROCESS -->
+  <section id="process" data-ch="Process">
+    <div class="wrap">
+      <div class="proc-head shadow"><div class="lab">Process</div><h2 class="h2">How we <em>hunt.</em></h2></div>
+      <div class="proc">
+        <div class="steps" id="steps"></div>
+        <div><div class="show" aria-hidden="true">
+          <div class="wk" id="swk">Week 0</div>
+          <div class="nm" id="snm">Confess</div>
+          <div><div class="ln" id="sln"><i></i><i></i><i></i><i></i><i></i></div><div><span>Confess</span><span>Refine</span></div></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 TROPHIES -->
+  <section id="trophies" data-ch="Trophies">
+    <div class="wrap">
+      <div class="center-head shadow"><div class="lab">Trophies</div><h2 class="h2">Signed, <em>the underdogs.</em></h2><p>Genma is the breeding ground of earth’s most dangerous fugitives spearheading radical reforms in this broken world.</p></div>
+      <div class="quotes" id="quotes"></div>
+    </div>
+  </section>
+
+  <!-- 09 EXHIBITION -->
+  <section class="ex" id="exhibition" data-ch="Exhibition">
+    <div class="wrap">
+      <div class="ex-head shadow"><div class="lab">Exhibition</div>
+        <h2 class="h2">Get on our side. Or become dead meat. <em>These are the beasts you’re up against.</em></h2>
+        <p>Feast your eyes. Steal our ideas if you wish.<br>You accepted our welcome cookies when you stepped in here. We know where you live.</p>
+      </div>
+      <div class="tabs" id="tabs" aria-label="Filter the work"></div>
+      <div class="gallery" id="gallery"></div>
+      <p class="ex-note">Projects from the 2026 capabilities portfolio. Tiles stand in for case-study images.</p>
+      <div class="cta center" style="display:flex"><a class="btn" href="#headman">Join the dark side</a><small>30-min strategy call • Costs $0</small></div>
+    </div>
+  </section>
+
+  <!-- 10 DEAL -->
+  <section class="deal" id="deal" data-ch="The deal">
+    <div class="wrap two">
+      <div class="copy shadow reveal">
+        <h2 class="h2">It’s worth making a deal <em>with the devil.</em></h2>
+        <p>In the 1970s, Frank Abagnale became one of the world’s most wanted con artists.</p>
+        <p>By 21, he had impersonated a Pan Am pilot, a surgeon, and a lawyer, among countless other identities. He had successfully cashed millions in fraudulent checks across 26 countries before the FBI finally caught up with him.</p>
+        <p>He expected to wither the rest of his life in prison. Instead, the FBI made him an offer that would change the course of his life: put his criminal expertise to work investigating the very crimes he once committed. In exchange, he got his freedom.</p>
+        <p>For the next four decades, Frank advised some of the world’s largest banks, government agencies, and institutions on fraud prevention through his consultancy, Abagnale &amp; Associates.</p>
+        <p class="big">The man who had once outsmarted the system became one of its most valuable assets.</p>
+        <p class="big">The FBI had Frank. Who do you have?</p>
+        <div class="cta"><a class="btn" href="#headman">Hint: it’s not the Pope</a><small>30-min strategy call • Costs $0</small></div>
+      </div>
+      <figure class="photo real reveal"><img src="assets/img/abagnale-2008-bw.jpg" width="893" height="1116" alt="Frank W. Abagnale in 2008, black and white portrait" loading="lazy" decoding="async"><figcaption>Frank W. Abagnale, 2008. Photo: Abagnale &amp; Associates, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Frank_W._Abagnale_in_2008.jpg">Wikimedia Commons</a>. Converted to grayscale and cropped.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 11 HEADMAN + FAQ -->
+  <section class="headman" id="headman" data-ch="The headman">
+    <div class="wrap">
+      <div class="lab">Speak with the headman</div>
+      <div class="row">
+        <p class="q shadow">“Name your <em>price.</em>”</p>
+        <div class="cta"><button class="btn" id="book">Speak with the headman</button><small>30-min strategy call • Costs $0</small></div>
+      </div>
+      <p class="book-note" id="bookNote" aria-live="polite"></p>
+      <div class="faq">
+        <h2 class="h2 shadow">You wouldn’t have made it this far in life without asking <em>great questions.</em></h2>
+        <div class="qa" id="qa"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site" data-ch="Be dangerous" id="end">
+  <div class="wrap">
+    <p class="end shadow">hell is empty and the devils are here.</p>
+    <p class="dg">BE DANGEROUS</p>
+    <div class="row">
+      <span>© 2026 Studio Genma · Prototype</span>
+      <nav><a href="#inventory">Inventory</a><a href="#process">Process</a><a href="#exhibition">Exhibition</a><a href="#trophies">Trophies</a><a href="#origin">Origin</a></nav>
+    </div>
+    <details class="credits"><summary>Image and 3D model credits</summary><ul id="credits"></ul></details>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=x=>Math.min(1,Math.max(0,x));
+const G=window.GEN={ch:0,t:0,rack:-1,flip:[0,0],qz:0,qc:-1,verdict:0,step:0,proc:0,oath:0,glitch:0,mx:0,my:0,reduce,shot:0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---- content ---- */
+const clients=['Microsoft','UBS','Popeyes','Secretlab','MagBak','VIDA','Britenet','Cryptonary','Mobieo','WE ARE BRANCH™','Hobort','Oz Fishing','Stan’s Grill','JT Dodd','Archos Engineering'];
+$('#track').innerHTML=[...clients,...clients].map((c,i)=>`<span${i>=clients.length?' aria-hidden="true"':''}>${esc(c)}</span>`).join('');
+
+const racks=[
+  ['Strategy',['Messaging • Positioning','Live audience interviews','Demand validation','Product-market fit','Copywriting']],
+  ['Conversion',['Landing pages','Email marketing','Meta ads engine','Funnels','CRO • A/B testing']],
+  ['Creative',['Visual identity','Design system','Website • App UI/UX','Video • Static content','Social media growth']],
+  ['Tech',['Marketing automation','SEO • AEO • GEO','Agentic software','Webflow builds','App development']]];
+$('#racks').innerHTML=racks.map(([n,l],i)=>`<div class="rack" tabindex="0" data-i="${i}"><h3>${n}<span>${l.length} weapons</span></h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+$$('.rack').forEach(r=>r.addEventListener('click',()=>{const on=!r.classList.contains('on');$$('.rack').forEach(x=>x.classList.remove('on'));r.classList.toggle('on',on);tick(700)}));
+/* the weapon room: scrolling walks the camera from rack to rack; hover or tap a rack to reveal its menu */
+G.rackText=racks;G.rz=0;G.rc=-1;G.rshow=[0,0,0,0];G.rhov=0;
+const rz=$('#rz'),rtap=$('#rtap'),rsr=$('#rsr');
+$('#rbar').innerHTML=racks.map(([n],i)=>`<button type="button" data-r="${i}" aria-label="Go to the ${n} rack">${n}</button>`).join('')+'<span class="qhint" id="rhint">Scroll to walk the racks</span>';
+const rhint=$('#rhint'),rBtns=$$('#rbar [data-r]'),rSeg=[[.08,.3],[.3,.52],[.52,.74],[.74,.93]],rAuto=[-1,-1,-1,-1];
+function rUpd(){
+  const c=G.rc;rBtns.forEach((b,i)=>b.classList.toggle('on',i===c));rtap.hidden=c<0;
+  if(c<0){rhint.textContent=G.rz>.5?'All four racks seen':'Scroll to walk the racks';rsr.textContent='';return}
+  const on=!!G.rshow[c],[n,l]=racks[c];
+  rhint.textContent=on?'Tap the rack to hide the menu':'Hover or tap the rack to reveal its menu';
+  rtap.setAttribute('aria-pressed',String(on));
+  rtap.setAttribute('aria-label',on?`${n} rack, menu shown. Activate to hide it.`:`${n} rack, ${l.length} weapons. Activate to reveal the menu.`);
+  rsr.textContent=on?`${n}: ${l.join(', ')}.`:`${n} rack.`;
+}
+function setRack(i,on){G.rshow[i]=on?1:0;rUpd()}
+rtap.addEventListener('click',()=>{const c=G.rc;if(c<0)return;const on=!G.rshow[c];setRack(c,on);tick(on?880:660)});
+rtap.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')G.rhov=1});
+rtap.addEventListener('pointerleave',()=>{G.rhov=0});
+rBtns.forEach((b,i)=>b.addEventListener('click',()=>{const r=rz.getBoundingClientRect(),span=r.height-innerHeight,[a,e]=rSeg[i];
+  scrollTo({top:scrollY+r.top+span*(a+(e-a)*.25),behavior:reduce?'auto':'smooth'})}));
+
+const steps=[
+  ['Week 0','Confess','We survey your paying customers to expose their primal drives fueling their decision to buy from you. You get the diagnosis before we administer the fix.'],
+  ['Week 1','Fireplace','Every Monday, we meet to define business goals, priorities, and timelines in one sitting. Just one. You’re sick of strategy calls that go nowhere. Us too. We move fast here.'],
+  ['Week 2','Hammer','We vanish into the den. Hands on the hammer, heads down to the anvil, composing your campaigns with sweat and soul while Moonlight Sonata hums in the background.'],
+  ['Week 3','Finale','By Friday, you get the finished masterpiece, ready to unleash into the wild. Touch it, lick it, hold it, sniff it. But if it breaks, the bill’s on you. Luckily for you, everything is digital.'],
+  ['Week 4','Refine','We tend to revisions within 24 hours. While we’re generous enough to offer unlimited revisions, most clients never need it. That could be due to one of two reasons. One, they’re too shy to ask. Two, we’re just damn good at getting it right the first shot. We like to believe the latter is the case.']];
+$('#steps').innerHTML=steps.map(([w,n,p],i)=>`<article class="step${i?'':' on'}"><h3>${w} <span>•</span> ${n}</h3><p>${esc(p)}</p></article>`).join('');
+
+const quotes=[
+  ['Alvin is top-notch. He took complex, highly specific ideas and made everything look beautiful. He also proposed a solution I hadn’t considered, which took the project to another level. He remained dedicated and easy to work with throughout the entire design build.','Birinder Walia','Principal, Archos Engineering'],
+  ['Ryan makes you forget what a boring ass piece of shit you used to be.','Richard Pines','CEO, Web Powerhouse'],
+  ['If you find yourself saying, “I have a good product, but I probably wouldn’t buy it if I saw my landing page”, then you should for sure talk to Ryan. If you don’t know who your ideal customer is, talk to Ryan. If you don’t know what your value proposition really is, talk to Ryan. If you need a good copywriter, talk to Ryan. You won’t regret it. 6 stars.','Bradley Bertsche','Founder, Hobort']];
+$('#quotes').innerHTML=quotes.map(([q,n,r],i)=>`<figure class="quote panel reveal" style="margin:0"><div class="vid" style="background-image:url(assets/img/vid-${i+1}.jpg)"><em>Stand-in still</em><b>${esc(n.split(' ')[0])} on camera</b>Client interview to come</div><blockquote>“${esc(q)}”</blockquote><cite>${esc(n)}<span>${esc(r)}</span></cite></figure>`).join('');
+
+const work=[
+  ['Secretlab','MAGNUS desk riser manual','Technical documentation','DTC'],
+  ['MagBak','Social & campaign creative','$936K+ attributed revenue · 2.80× blended ROAS','DTC'],
+  ['Mobieo','E-commerce website','UX/UI & information architecture','DTC'],
+  ['Oz Fishing','Apparel collection','Apparel graphic design','DTC'],
+  ['Popeyes','Brand guidelines','Brand style guidelines, campaign assets','DTC'],
+  ['Stan’s Grill','Brand guidelines','Brand identity & system','DTC'],
+  ['Microsoft','Viva brand expression','Brand identity & system','B2B'],
+  ['UBS','Global Family Office Report 2025','Editorial design & data visualisation','B2B'],
+  ['Britenet','Brand guidelines & visual system','Brand identity & systems','B2B'],
+  ['JT Dodd','FAQ & cost analysis guide','Information design','B2B'],
+  ['WE ARE BRANCH™','Brand reintroduction','Visual strategy & rebrand','SaaS'],
+  ['Hobort','SaaS messaging','“An unignorable resume in 5 minutes.”','SaaS'],
+  ['BulbV','Visual design editor','Studio-built product','SaaS'],
+  ['VIDA','Brand guidelines','Brand identity & system','Esoteric'],
+  ['Cryptonary','Social media creative','Market graphics & social visuals','Esoteric']];
+const cats=['DTC','B2B','SaaS','Esoteric'];
+$('#tabs').innerHTML=cats.map((c,i)=>`<button aria-pressed="${i?'false':'true'}" data-c="${c}">${c}</button>`).join('');
+function showWork(c){
+  $('#gallery').innerHTML=work.filter(w=>w[3]===c).map(([cl,p,s,k],i)=>`<article class="tile" style="animation-delay:${i*40}ms"><div class="art" style="background-image:url(assets/img/cat-${k.toLowerCase()}.jpg)" data-m="${esc(cl.replace(/[^A-Za-z]/g,'').charAt(0))}"><span>${esc(cl)}</span></div><div class="meta"><b>${esc(p)}</b><span>${esc(s)}</span><i>${k}</i></div></article>`).join('');
+}
+showWork('DTC');
+/* image credits */
+const credits=[
+  ['Frank W. Abagnale, 2008','Abagnale & Associates','CC BY-SA 4.0, via Wikimedia Commons; converted to grayscale and cropped','https://commons.wikimedia.org/wiki/File:Frank_W._Abagnale_in_2008.jpg'],
+  ['Testimonial still 1: silver retro microphone','Alena Darmel','Pexels License','https://www.pexels.com/photo/7715793/'],
+  ['Testimonial still 2: condenser microphone','Erkan Utu','Pexels License','https://www.pexels.com/photo/302655/'],
+  ['Testimonial still 3: camera on tripod','Timi Keszthelyi','Pexels License','https://www.pexels.com/photo/2428822/'],
+  ['Exhibition, DTC: cosmetic bottles','Pexels contributor','Pexels License','https://www.pexels.com/photo/11753638/'],
+  ['Exhibition, B2B: skyscrapers','Pexels contributor','Pexels License','https://www.pexels.com/photo/28860651/'],
+  ['Exhibition, SaaS: laptop in a dark room','Pexels contributor','Pexels License','https://www.pexels.com/photo/986774/'],
+  ['Exhibition, Esoteric: two lit candles','Pexels contributor','Pexels License','https://www.pexels.com/photo/2563040/'],
+  ['Genma mask, 3D model','Studio Genma','Studio Genma’s own artwork',''],
+  ['3D people (Business Male 01, 02, 04)','Microsoft Rocketbox Avatar Library','MIT License, © 2020 Microsoft','https://github.com/microsoft/Microsoft-Rocketbox'],
+  ['3D hands (generic hand)','WebXR Input Profiles, Immersive Web Working Group','MIT License, © 2019 Amazon','https://github.com/immersive-web/webxr-input-profiles'],
+  ['Licence notices for the 3D models','Full MIT texts','Included with this page','assets/models/LICENSES.txt']];
+$('#credits').innerHTML=credits.map(([w,b,l,u])=>`<li>${u?`<a href="${esc(u)}">${esc(w)}</a>`:esc(w)} · ${esc(b)} · ${esc(l)}</li>`).join('');
+
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>{$$('#tabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));showWork(b.dataset.c);tick(520)}));
+
+const faq=[
+  ['Numbers — how’s it like?','If you’re spending $25,000+ on marketing monthly, you can easily afford us without vaporizing your mom’s retirement savings. We’ll make your investment so worthwhile and ROI so uncontainable that you end up saving money by working with us.'],
+  ['How do I pay?','If you’re eyeing our retainer, you’ll pay 50% of your monthly tab on Day 1 and the other 50% on Day 30. You expect excellent work and on-time deliveries. We expect full and on-time payments.'],
+  ['Why wouldn’t I qualify?','Our creative resources are scarce, highly valuable, strictly controlled, and reserved for esteemed clients. We don’t entertain founders who don’t ask difficult questions and expect a Bugatti Chiron at the price of a Toyota. If that’s you, we’ll refer you to an agency that’s a fit.'],
+  ['Can I be hands off?','You could retire tomorrow if your company weren’t so dependent on an indispensable asset like you. We’ll make sure your sales metrics are so well taken care of that the weight on your shoulders evaporates the moment you pull the trigger.'],
+  ['Do you do one-off projects?','Yes. But you’ll need to pull your best Steve Jobs and convince us that you’re worth the oxygen we breathe. We’re expecting a keynote pitch. Black turtleneck mandatory. Don’t disappoint.'],
+  ['Can I cancel anytime?','Yes. Imagine us locking the doors, pointing a gun at your head, and refusing to let you leave until you’ve written us a million-dollar cheque as an exit clause penalty. Sounds ridiculous? Of course... We’re a marketing unit, not the Medellín Cartel. You’re free to walk away whenever you please.']];
+$('#qa').innerHTML=faq.map(([q,a])=>`<div class="reveal"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('');
+
+$('#book').addEventListener('click',()=>{$('#bookNote').textContent='Prototype: the booking link isn’t connected yet.';G.glitch=Math.max(G.glitch,.6)});
+
+/* ---- sound: low drone, lamp hum, whoosh per chapter, door creak, gunshot ---- */
+let ac,master,hum,noise,soundOn=false;
+const sndBtn=$('#snd');
+function startAudio(){
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  master=ac.createGain();master.gain.value=0;
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;lp.connect(master);master.connect(ac.destination);
+  [41.2,61.7,82.4].forEach((f,i)=>{const o=ac.createOscillator();o.type=i===1?'sawtooth':'sine';o.frequency.value=f;o.detune.value=(i-1)*6;
+    const g=ac.createGain();g.gain.value=[.5,.05,.18][i];const l=ac.createOscillator();l.frequency.value=.05+i*.03;const lg=ac.createGain();lg.gain.value=g.gain.value*.4;
+    l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(lp);o.start();l.start()});
+  /* lamp hum: mains buzz */
+  hum=ac.createGain();hum.gain.value=.018;const h1=ac.createOscillator();h1.type='square';h1.frequency.value=100;
+  const hf=ac.createBiquadFilter();hf.type='bandpass';hf.frequency.value=300;hf.Q.value=3;h1.connect(hf);hf.connect(hum);hum.connect(master);h1.start();
+  noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+}
+function setSound(on){
+  soundOn=on;
+  try{if(on&&!ac)startAudio();if(ac){if(on)ac.resume();master.gain.setTargetAtTime(on?.5:0,ac.currentTime,.6)}}catch(e){soundOn=false}
+  sndBtn.innerHTML='Sound <b>'+(soundOn?'on':'off')+'</b>';sndBtn.setAttribute('aria-pressed',String(soundOn));
+}
+function burst(f0,f1,dur,gain,q){
+  if(!soundOn||!ac)return;const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=noise;f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur*.7);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+Math.min(.06,dur*.2));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t);s.stop(t+dur+.05);
+}
+const whoosh=()=>burst(180,2400,.9,.12,1.6);
+const creak=()=>{burst(320,180,1.3,.08,14);burst(900,600,1.1,.03,20)};
+function tick(f){if(!soundOn||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f||600;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.15)}
+function shot(){
+  if(!soundOn||!ac)return;const t=ac.currentTime;burst(2400,120,.7,.5,.4);
+  const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(38,t+.35);g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.55);
+}
+sndBtn.addEventListener('click',()=>setSound(!soundOn));
+$$('#gate button').forEach(b=>b.addEventListener('click',()=>{
+  setSound(b.dataset.sound==='1');$('#gate').classList.add('out');document.documentElement.classList.remove('gate');G.glitch=1;
+}));
+
+/* ---- cards ---- */
+const flips=$$('.flip'),qz=$('#qz'),qtap=$('#qtap'),qsr=$('#qsr'),qhint=$('#qhint'),qBtns=$$('.qbar [data-c]');
+const QT=flips.map(f=>({q:f.querySelector('h3').textContent,p:f.querySelector('.back p').textContent,d:f.querySelector('.dx span').textContent}));
+G.cardText=QT;
+const qSeg=[[.1,.53],[.53,.92]],qAuto=[-1,-1];
+function qUpd(){
+  const c=G.qc;qBtns.forEach((b,i)=>b.classList.toggle('on',i===c));qtap.hidden=c<0;
+  if(c<0){qhint.textContent=G.qz>.5?'Both questions answered':'Scroll to read the cards';qsr.textContent='';return}
+  const on=!!G.flip[c],t=QT[c],n=String(c+1).padStart(2,'0');
+  qhint.textContent=on?'Tap the card to see the question':'Tap the card to flip it';
+  qtap.setAttribute('aria-pressed',String(on));
+  qtap.setAttribute('aria-label',on?`Question ${n}, diagnosis. Activate to flip back to the question.`:`Question ${n}: ${t.q} Activate to flip for the diagnosis.`);
+  qsr.textContent=on?`${t.p} Diagnosis: ${t.d}`:`Question ${n}: ${t.q}`;
+}
+function setFlip(i,on){G.flip[i]=on?1:0;flips[i].classList.toggle('on',on);flips[i].setAttribute('aria-pressed',String(on));qUpd()}
+flips.forEach(c=>c.addEventListener('click',()=>{const i=+c.dataset.i,on=!G.flip[i];setFlip(i,on);tick(on?880:660)}));
+qtap.addEventListener('click',()=>{const c=G.qc;if(c<0)return;const on=!G.flip[c];setFlip(c,on);tick(on?880:660)});
+qBtns.forEach((b,i)=>b.addEventListener('click',()=>{const r=qz.getBoundingClientRect(),span=r.height-innerHeight,[a,e]=qSeg[i];
+  scrollTo({top:scrollY+r.top+span*(a+(e-a)*.25),behavior:reduce?'auto':'smooth'})}));
+
+/* ---- verdict doors ---- */
+const vEls=$$('.verdict'),dBtns=$$('.doors button'),oath=$('#oath'),oathCta=$('#oathCta');
+const stickyMode=()=>getComputedStyle($('.stick')).position==='sticky';
+/* one stretch of scroll per door: the camera walks up to its plate, then the door swings open */
+const dSeg=G.dSeg=[[.18,.42],[.42,.66],[.66,.9]];
+dBtns.forEach(b=>b.addEventListener('click',()=>{const r=oath.getBoundingClientRect(),span=r.height-innerHeight,[a,e]=dSeg[+b.dataset.v];scrollTo({top:scrollY+r.top+span*(a+(e-a)*.3),behavior:reduce?'auto':'smooth'})}));
+function setVerdict(v){
+  if(v===G.verdict)return;G.verdict=v;
+  if(stickyMode())vEls.forEach((e,i)=>e.classList.toggle('on',i===v));
+  dBtns.forEach((b,i)=>{b.classList.toggle('on',i===v);b.setAttribute('aria-current',i===v?'true':'false')});
+  oathCta.classList.toggle('on',v===2);creak();G.glitch=Math.max(G.glitch,.35);
+}
+dBtns[0].classList.add('on');
+
+/* ---- counters and reveals ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.15});
+$$('.reveal').forEach(e=>io.observe(e));
+const countIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;countIO.disconnect();
+  $$('[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now(),d=reduce?0:1600;
+    const step=now=>{const k=d?clamp((now-t0)/d):1;el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})
+}),{threshold:.4});
+countIO.observe($('#stats'));
+
+/* ---- scroll state ---- */
+const secs=$$('[data-ch]'),hn=$('#hn'),hc=$('#hc'),hp=$('#hp'),nav=$('#nav'),navA=$$('.nav nav a');
+const stepEls=$$('.step'),swk=$('#swk'),snm=$('#snm'),sln=$$('#sln i'),proc=$('#process');
+addEventListener('pointermove',e=>{G.mx=e.clientX/innerWidth*2-1;G.my=-(e.clientY/innerHeight*2-1)},{passive:true});
+const richH=document.querySelector('#leak .body .h2');
+function frame(){
+  const mid=innerHeight*.5;let ci=0;
+  secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=mid)ci=i});
+  const r=secs[ci].getBoundingClientRect();G.t=clamp((mid-r.top)/Math.max(1,r.height));
+  if(ci!==G.ch){G.ch=ci;hn.textContent=String(ci+1).padStart(2,'0');hc.textContent=secs[ci].dataset.ch;whoosh();G.glitch=Math.max(G.glitch,.8);
+    navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+secs[ci].id))}
+  hp.style.setProperty('--p',((scrollY)/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(3));
+  nav.classList.toggle('solid',scrollY>40);
+  /* question cards: which one the camera is on, and the flip that comes with scrolling */
+  /* the man at the back door waits for the line about who gets rich */
+  {const r=richH.getBoundingClientRect();G.rich=clamp((innerHeight*.85-r.top)/(innerHeight*.4))}
+  const q=qz.getBoundingClientRect();G.qz=clamp(-q.top/Math.max(1,q.height-innerHeight));
+  const qc=G.qz<qSeg[0][0]||G.qz>=qSeg[1][1]?-1:G.qz<qSeg[0][1]?0:1;
+  if(qc!==G.qc){G.qc=qc;qUpd();if(qc>=0)tick(520+qc*120)}
+  qSeg.forEach(([a,e],i)=>{const st=(G.qz-a)/(e-a)>.55?1:0;if(qAuto[i]!==st){const first=qAuto[i]<0;qAuto[i]=st;if(!first)setFlip(i,!!st)}});
+  /* weapon racks: which one the camera is on, and the menu that comes with scrolling */
+  const rr=rz.getBoundingClientRect();G.rz=clamp(-rr.top/Math.max(1,rr.height-innerHeight));
+  const rc=rSeg.findIndex(([a,e])=>G.rz>=a&&G.rz<e);
+  if(rc!==G.rc){G.rc=rc;G.rack=rc;G.rhov=0;rUpd();if(rc>=0)tick(560+rc*90)}
+  rSeg.forEach(([a,e],i)=>{const st=(G.rz-a)/(e-a)>.45?1:0;if(rAuto[i]!==st){const first=rAuto[i]<0;rAuto[i]=st;if(!first)setRack(i,!!st)}});
+  /* verdicts */
+  const o=oath.getBoundingClientRect();G.oath=clamp(-o.top/Math.max(1,o.height-innerHeight));
+  if(stickyMode()){const O=G.oath;setVerdict(O<dSeg[1][0]?0:O<dSeg[2][0]?1:2);oath.classList.toggle('zoom',O>.13&&O<.92)}
+  else{let v=0;vEls.forEach((e,i)=>{if(e.getBoundingClientRect().top<=mid)v=i});setVerdict(v)}
+  /* process */
+  const p=proc.getBoundingClientRect();G.proc=clamp((mid-p.top)/Math.max(1,p.height));
+  let st=0;stepEls.forEach((e,i)=>{if(e.getBoundingClientRect().top<=mid+60)st=i});
+  if(st!==G.step){G.step=st;stepEls.forEach((e,i)=>e.classList.toggle('on',i===st));swk.textContent=steps[st][0];snm.textContent=steps[st][1];tick(440+st*90)}
+  sln.forEach((e,i)=>e.style.setProperty('--f',i<st?1:i===st?.999:0));
+  if(ci===secs.indexOf(proc)&&G.proc>.08&&!G.shot){G.shot=1;shot()}
+  if(ci<secs.indexOf(proc)-1)G.shot=0;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+}
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
+{
+const G=window.GEN,cv=document.getElementById('gl');
+const mobile=Math.min(innerWidth,innerHeight)<600;
+let R=null;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!mobile,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('nogl')}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:1.75));R.setSize(innerWidth,innerHeight);
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const BONE=new THREE.Color('#F2EEE7'),RED=new THREE.Color('#FF3A26');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0);scene.fog=new THREE.FogExp2(0x000000,.06);
+const cam=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.05,400);
+const ADD={transparent:true,depthWrite:false,blending:THREE.AdditiveBlending};
+const amb=new THREE.HemisphereLight(0x2e2b28,0x000000,.45);scene.add(amb);
+const rim=new THREE.DirectionalLight(0xf2eee7,.9);rim.position.set(1.5,3,-9);scene.add(rim);const rim2=new THREE.DirectionalLight(0xf2eee7,.35);rim2.position.set(-4,2,8);scene.add(rim2);
+
+/* floor */
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(300,300),new THREE.MeshStandardMaterial({color:0x0c0b0a,roughness:.9}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-1.5;floor.receiveShadow=true;scene.add(floor);
+
+/* obsidian table */
+const obs=new THREE.MeshPhysicalMaterial({color:0x050505,roughness:.14,metalness:.25,clearcoat:1,clearcoatRoughness:.08});
+const table=new THREE.Group();scene.add(table);
+const top=new THREE.Mesh(new THREE.BoxGeometry(5.2,.14,2.6),obs);top.position.y=-.07;top.castShadow=top.receiveShadow=true;table.add(top);
+[[-2.3,-1.05],[2.3,-1.05],[-2.3,1.05],[2.3,1.05]].forEach(([x,z])=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.12,1.36,.12),obs);l.position.set(x,-.82,z);l.castShadow=true;table.add(l)});
+
+/* the seal, pressed into the table */
+const badge=new Image();badge.src=getComputedStyle(document.documentElement).getPropertyValue('--badge').trim().replace(/^url\(["']?|["']?\)$/g,'');
+const sealMat=new THREE.MeshBasicMaterial({color:0x2e2b28,transparent:true,opacity:0,depthWrite:false});
+const seal=new THREE.Mesh(new THREE.CircleGeometry(.42,48),sealMat);seal.rotation.x=-Math.PI/2;seal.position.set(-1.6,.002,.55);scene.add(seal);
+badge.onload=()=>{const t=new THREE.Texture(badge);t.needsUpdate=true;t.colorSpace=THREE.SRGBColorSpace;sealMat.alphaMap=t;sealMat.map=null;sealMat.opacity=1;
+  /* badge is black on transparent: use its alpha */const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.drawImage(badge,0,0,256,256);
+  const d=x.getImageData(0,0,256,256);for(let i=0;i<d.data.length;i+=4){const a=d.data[i+3];d.data[i]=d.data[i+1]=d.data[i+2]=a;d.data[i+3]=255}x.putImageData(d,0,0);
+  const at=new THREE.CanvasTexture(c);sealMat.alphaMap=at;sealMat.needsUpdate=true};
+
+/* figures: Genma across the table, the client on this side. Simple shapes first, swapped for real people once the models load */
+const skin=new THREE.MeshStandardMaterial({color:0x14120f,roughness:.55,metalness:.1});
+function figure(scale=1){
+  const g=new THREE.Group();
+  const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.9,6,16),skin);body.position.y=.15;body.scale.set(1.15,1,.75);
+  const hf=new THREE.Group();hf.position.y=1.08;
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.27,24,16),skin);hf.add(head);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.1,.12,.2,10),skin);neck.position.y=.82;
+  [body,head,neck].forEach(m=>{m.castShadow=true;m.receiveShadow=true});g.add(body,neck,hf);
+  g.scale.setScalar(scale);g.userData.head=hf;g.userData.prim=[body,neck,head];return g;
+}
+const genma=figure(1.06);genma.position.set(0,-.2,-2.0);scene.add(genma);
+const client=figure(1);client.position.set(0,-.25,2.05);client.rotation.y=Math.PI;scene.add(client);
+const clientHead=new THREE.Vector3(0,.95,1.95),clientEye=new THREE.Vector3(0,1.12,1.86);
+
+/* real people: Microsoft Rocketbox avatars (MIT licence), posed here in code */
+const MD='assets/models/',txL=new THREE.TextureLoader(),fbxM=new THREE.LoadingManager();
+fbxM.addHandler(/\.tga$/i,{setPath(){return this},setCrossOrigin(){return this},load(){return new THREE.Texture()}});
+const fbxL=new FBXLoader(fbxM);
+/* models ship gzipped as base64 text, since the page host serves no .fbx or .glb */
+const binL=n=>fetch(MD+n+'.b64.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const b=Uint8Array.from(atob(t.trim()),c=>c.charCodeAt(0));return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()});
+const _a=new THREE.Vector3(),_c=new THREE.Vector3(),_d=new THREE.Vector3(),_e=new THREE.Vector3(),_w=new THREE.Vector3(),_x=new THREE.Vector3(),
+  _s=new THREE.Vector3(),_t=new THREE.Vector3(),_p=new THREE.Vector3(),_m=new THREE.Vector3(),_n=new THREE.Vector3(),_o=new THREE.Vector3(),
+  _q=new THREE.Quaternion(),_bq=new THREE.Quaternion(),_pq=new THREE.Quaternion();
+const wp=(o,v)=>o.getWorldPosition(v);
+function spinB(b){b.getWorldQuaternion(_bq);_bq.premultiply(_q);b.parent.getWorldQuaternion(_pq);b.quaternion.copy(_pq.invert().multiply(_bq));b.updateMatrixWorld(true)}
+/* turn bone b so its child c lies along dir (world) */
+function aimB(b,c,dir){wp(b,_a);wp(c,_c);_d.subVectors(_c,_a).normalize();_e.copy(dir).normalize();_q.setFromUnitVectors(_d,_e);spinB(b)}
+/* roll bone b about the a0->a1 axis so that r0->r1 points as near to 'want' as it can */
+function rollB(b,a0,a1,r0,r1,want){wp(a0,_a);wp(a1,_c);const ax=_d.subVectors(_c,_a).normalize();
+  wp(r0,_a);wp(r1,_c);const r=_e.subVectors(_c,_a);r.addScaledVector(ax,-r.dot(ax)).normalize();
+  _w.copy(want).addScaledVector(ax,-want.dot(ax)).normalize();
+  _q.setFromAxisAngle(ax,Math.atan2(_x.crossVectors(r,_w).dot(ax),r.dot(_w)));spinB(b)}
+/* two-bone reach: b0 root, b1 joint, b2 end lands on T (world), the joint bending toward 'pole' */
+function ikB(b0,b1,b2,T,pole){
+  wp(b0,_s);wp(b1,_c);wp(b2,_e);const la=_s.distanceTo(_c),lb=_c.distanceTo(_e);
+  _t.subVectors(T,_s);const d=Math.min(_t.length(),(la+lb)*.998);_t.normalize();
+  const x=(la*la+d*d-lb*lb)/(2*d),h=Math.sqrt(Math.max(0,la*la-x*x));
+  _p.copy(pole).addScaledVector(_t,-pole.dot(_t)).normalize();
+  _m.copy(_s).addScaledVector(_t,x).addScaledVector(_p,h);_o.copy(_s).addScaledVector(_t,d);
+  aimB(b0,b1,_n.subVectors(_m,_s));aimB(b1,b2,_n.subVectors(_o,_m));
+}
+function person(g,file,code,o){
+  const tx=(n,c)=>{const t=txL.load(MD+code+n);if(c)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
+  const tint=new THREE.Color(o.tint||0xffffff);
+  const Bm=new THREE.MeshStandardMaterial({map:tx('_body_color.jpg',1),normalMap:tx('_body_normal.jpg'),roughness:.8,color:tint});
+  const Hm=new THREE.MeshStandardMaterial({map:tx('_head_color.jpg',1),normalMap:tx('_head_normal.jpg'),roughness:.62,color:tint});
+  const Om=o.op?new THREE.MeshStandardMaterial({map:tx('_opacity.png',1),alphaTest:.5,side:THREE.DoubleSide,roughness:.8,color:tint}):Hm;
+  Bm.normalScale.set(.7,.7);Hm.normalScale.set(.5,.5);
+  binL(file).then(buf=>fbxL.parse(buf,MD)).then(f=>{
+    f.traverse(m=>{if(!m.isMesh)return;const pick=x=>/_head$/.test(x.name)?Hm:/_opacity$/.test(x.name)?Om:Bm;
+      m.material=Array.isArray(m.material)?m.material.map(pick):pick(m.material);m.castShadow=m.receiveShadow=true;m.frustumCulled=false});
+    const B={};f.traverse(b=>{if(b.isBone)B[b.name.replace('Bip01_','')]=b});
+    f.scale.setScalar(.02);g.add(f);g.updateMatrixWorld(true);
+    /* sit the pelvis where the pose asks for it (g's own units) */
+    const pv=g.worldToLocal(wp(B.Pelvis,new THREE.Vector3()));f.position.add(new THREE.Vector3().fromArray(o.pelvis).sub(pv).divideScalar(1));
+    g.updateMatrixWorld(true);
+    const D=(x,y,z)=>new THREE.Vector3(x,y,z).transformDirection(g.matrixWorld),P=(x,y,z)=>g.localToWorld(new THREE.Vector3(x,y,z));
+    o.pose(B,D,P);
+    g.userData.prim.forEach(m=>m.visible=false);
+    g.userData.B=B;g.userData.D=D;g.userData.P=P;g.userData.real=f;
+    /* the head anchor (mask, eyes, grin) follows the real head */
+    const eL=wp(B.LEye,new THREE.Vector3()),eR=wp(B.REye,new THREE.Vector3()),eye=eL.add(eR).multiplyScalar(.5);
+    g.userData.eyeW=eye.clone();g.userData.head.position.copy(g.worldToLocal(eye.clone())).add(new THREE.Vector3(...(o.hf||[0,0,0])));
+    /* arms: remember where they rest, so they can reach for things and come back */
+    g.userData.rest=['L_','R_'].map(s=>[B[s+'UpperArm'],B[s+'Forearm'],B[s+'Hand']].map(b=>b.quaternion.clone()));
+    o.done&&o.done(g);
+  }).catch(()=>{/* the simple shapes stay if the model can't load */});
+}
+/* seated at the table, forearms resting on it, palms down */
+function seated(lean,wr,nod=0){return(B,D,P)=>{
+  aimB(B.Spine,B.Spine1,D(0,1,lean*.6));aimB(B.Spine1,B.Spine2,D(0,1,lean));aimB(B.Spine2,B.Neck,D(0,1,lean*1.15));
+  aimB(B.Neck,B.Head,D(0,1,lean*.35));aimB(B.Head,B.MMiddleEyebrow,D(0,11-nod,12));
+  [['L_',1],['R_',-1]].forEach(([s,sx])=>{aimB(B[s+'Thigh'],B[s+'Calf'],D(sx*.16,-.05,1));aimB(B[s+'Calf'],B[s+'Foot'],D(sx*.05,-1,.14));aimB(B[s+'Foot'],B[s+'Toe0'],D(sx*.2,-.5,1))});
+  armsTo(B,D,P,wr);
+}}
+function armsTo(B,D,P,wr,rest){
+  [['L_',1,0],['R_',-1,1]].forEach(([s,sx,i])=>{
+    const ua=B[s+'UpperArm'],fa=B[s+'Forearm'],ha=B[s+'Hand'];
+    if(rest){ua.quaternion.copy(rest[i][0]);fa.quaternion.copy(rest[i][1]);ha.quaternion.copy(rest[i][2]);ua.updateMatrixWorld(true)}
+    const w=wr[i];ikB(ua,fa,ha,w.isVector3?w:P(...w),D(sx*.55,-1,-.35));
+    /* palm down: index finger toward the middle of the table */
+    rollB(fa,fa,ha,B[s+'Finger4'],B[s+'Finger1'],D(-sx,0,0));
+    aimB(ha,B[s+'Finger2'],D(-sx*.2,-.12,1));
+    rollB(ha,ha,B[s+'Finger2'],B[s+'Finger4'],B[s+'Finger1'],D(-sx,-.1,0));
+  });
+}
+/* the man in the back: crouched low, knees bent, a sack in each hand */
+function crouched(B,D,P){
+  aimB(B.Spine,B.Spine1,D(0,1,.55));aimB(B.Spine1,B.Spine2,D(0,1,.8));aimB(B.Spine2,B.Neck,D(0,1,.7));
+  aimB(B.Neck,B.Head,D(0,1,.05));aimB(B.Head,B.MMiddleEyebrow,D(0,1.1,1));
+  [['L_',1],['R_',-1]].forEach(([s,sx])=>{ikB(B[s+'Thigh'],B[s+'Calf'],B[s+'Foot'],P(sx*.3,-.34,.18),D(sx*.25,0,1));aimB(B[s+'Foot'],B[s+'Toe0'],D(sx*.25,-.35,1))});
+  [['L_',1],['R_',-1]].forEach(([s,sx])=>{ikB(B[s+'UpperArm'],B[s+'Forearm'],B[s+'Hand'],P(sx*.62,-.05,.35),D(sx*.6,.2,-1));
+    aimB(B[s+'Hand'],B[s+'Finger2'],D(sx*.15,-1,.25))});
+}
+person(genma,'business_male_01.fbx','m005',{op:1,pelvis:[0,-.21,-.1],hf:[0,-.05,-.22],pose:seated(.22,[[.3,.19,.92],[-.3,.19,.92]],1)});
+person(client,'business_male_02.fbx','m008',{op:1,pelvis:[0,-.17,-.12],pose:seated(.42,[[.92,.3,1.05],[-.92,.3,1.05]]),done:g=>{
+  clientEye.copy(g.userData.eyeW);g.updateMatrixWorld(true);clientHead.copy(wp(g.userData.head,new THREE.Vector3())).add(new THREE.Vector3(0,0,.06));
+  K[1][0].copy(clientEye);K[3][0].copy(clientEye).add(new THREE.Vector3(.12,-.06,.02));}});
+/* Genma's eyes: the last thing you see */
+const eyeMat=new THREE.MeshBasicMaterial({color:RED.clone().multiplyScalar(3),transparent:true,opacity:0});
+[-.09,.09].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.016,10,8),eyeMat);e.position.set(x,.015,.275);genma.userData.head.add(e)});
+/* Genma wears the mask: Studio Genma's own model, from the Blender file */
+/* the model ships as glTF JSON; rebuild the binary in memory so nothing is fetched from a data: address */
+fetch('assets/genma-mask.json').then(r=>r.json()).then(j=>{
+  const u=j.buffers[0].uri;delete j.buffers[0].uri;
+  const bs=atob(u.slice(u.indexOf(',')+1)),bin=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)bin[i]=bs.charCodeAt(i);
+  let js=new TextEncoder().encode(JSON.stringify(j));const jl=Math.ceil(js.length/4)*4,bl=Math.ceil(bin.length/4)*4,out=new Uint8Array(12+8+jl+8+bl),dv=new DataView(out.buffer);
+  dv.setUint32(0,0x46546C67,true);dv.setUint32(4,2,true);dv.setUint32(8,out.length,true);
+  dv.setUint32(12,jl,true);dv.setUint32(16,0x4E4F534A,true);out.fill(32,20,20+jl);out.set(js,20);
+  dv.setUint32(20+jl,bl,true);dv.setUint32(24+jl,0x004E4942,true);out.set(bin,28+jl);
+  new GLTFLoader().parse(out.buffer,'',g=>{
+  const m=g.scene,box=new THREE.Box3().setFromObject(m),sz=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3()),k=.7/sz.y;
+  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material?.color)o.material.color.multiplyScalar(.72)}});
+  m.scale.setScalar(k);m.position.set(-c.x*k,-c.y*k,.13-box.min.z*k);genma.userData.head.add(m);
+  /* the eye holes: a black plug behind them and a soft black glow inside, so no skin shows through (mask units) */
+  const plug=new THREE.Mesh(new THREE.SphereGeometry(1,24,12),new THREE.MeshBasicMaterial({color:0}));plug.scale.set(1.05,.5,.3);plug.position.set(0,-.12,.35);m.add(plug);
+  const egM=new THREE.MeshBasicMaterial({map:new THREE.TextureLoader().load('assets/eye-glow.png'),color:0,transparent:true,depthWrite:false});
+  [-1,1].forEach(sx=>{const e=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.2),egM);e.position.set(sx*.71,-.118,.95);e.scale.x=-sx;e.renderOrder=2;m.add(e)});
+},()=>{});}).catch(()=>{/* the bare head stays if the model can't load */});
+
+/* the lamp */
+const lamp=new THREE.Group();lamp.position.set(0,2.55,0);scene.add(lamp);
+const shade=new THREE.Mesh(new THREE.ConeGeometry(.62,.5,40,1,true),new THREE.MeshStandardMaterial({color:0x1c1a18,metalness:.7,roughness:.35,side:THREE.DoubleSide}));shade.position.y=.05;lamp.add(shade);
+const bulbMat=new THREE.MeshBasicMaterial({color:BONE.clone().multiplyScalar(4)});
+const bulb=new THREE.Mesh(new THREE.SphereGeometry(.11,16,12),bulbMat);bulb.position.y=-.14;lamp.add(bulb);
+const cord=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,9,6),new THREE.MeshBasicMaterial({color:0x1c1a18}));cord.position.y=4.7;lamp.add(cord);
+const spot=new THREE.SpotLight(0xf6ead6,30,16,.62,.55,1.7);spot.position.set(0,-.1,0);spot.castShadow=true;spot.shadow.mapSize.set(mobile?512:1024,mobile?512:1024);spot.shadow.bias=-.0004;
+lamp.add(spot);const spotT=new THREE.Object3D();spotT.position.set(0,-3,0);lamp.add(spotT);spot.target=spotT;
+/* volumetric beam */
+const beamMat=new THREE.ShaderMaterial({...ADD,side:THREE.DoubleSide,uniforms:{uA:{value:1},uT:{value:0}},
+  vertexShader:`varying vec2 vU;varying vec3 vN,vV;void main(){vU=uv;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform float uA,uT;varying vec2 vU;varying vec3 vN,vV;void main(){float e=pow(abs(dot(vN,vV)),1.6);float h=pow(vU.y,1.3);
+  gl_FragColor=vec4(vec3(.95,.9,.82)*e*h*.07*uA,1.);}`});
+const beam=new THREE.Mesh(new THREE.ConeGeometry(2.35,2.7,48,1,true),beamMat);beam.position.y=-1.48;lamp.add(beam);
+/* dust in the beam */
+const dn=mobile?500:1100,dp=new Float32Array(dn*3),dph=new Float32Array(dn);
+for(let i=0;i<dn;i++){const y=Math.random()*2.6,r=Math.sqrt(Math.random())*(2.3*(y/2.6))+.05,a=Math.random()*6.283;dp[i*3]=Math.cos(a)*r;dp[i*3+1]=-y;dp[i*3+2]=Math.sin(a)*r;dph[i]=Math.random()*6.283}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));dg.setAttribute('aPh',new THREE.BufferAttribute(dph,1));
+const dustMat=new THREE.ShaderMaterial({...ADD,uniforms:{uT:{value:0},uA:{value:1},uPR:{value:R.getPixelRatio()}},
+  vertexShader:`attribute float aPh;uniform float uT,uPR;varying float vA;void main(){vec3 p=position;p.x+=sin(uT*.2+aPh)*.08;p.y+=sin(uT*.13+aPh*2.)*.06;p.z+=cos(uT*.17+aPh)*.08;
+  vec4 mv=modelViewMatrix*vec4(p,1.);vA=.4+.6*sin(uT*.8+aPh*3.);gl_PointSize=max(1.,1.6*uPR*(6./-mv.z));gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform float uA;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.0,d);gl_FragColor=vec4(vec3(.95,.9,.8)*a*vA*.55*uA,1.);}`});
+lamp.add(new THREE.Points(dg,dustMat));
+
+/* two question cards, slid across the table; the camera zooms in to read each one */
+function wrapText(x,t,w){const out=[];let line='';t.split(/\s+/).forEach(word=>{const tr=line?line+' '+word:word;if(x.measureText(tr).width>w&&line){out.push(line);line=word}else line=tr});if(line)out.push(line);return out}
+function cardTex(front,n,t){
+  const W=864,H=1200,P=68,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const ls=v=>{if('letterSpacing' in x)x.letterSpacing=v};
+  x.fillStyle=front?'#F2EEE7':'#0F0E0D';x.fillRect(0,0,W,H);
+  x.fillStyle=front?'#000':'#F2EEE7';x.fillRect(W-216,0,216,130);
+  x.fillStyle=front?'#F2EEE7':'#000';x.font='700 64px Helvetica Neue,Helvetica,Arial';x.textAlign='center';x.fillText(n,W-108,88);x.textAlign='left';
+  if(front){
+    ls('4px');x.font='500 28px Helvetica Neue,Helvetica,Arial';x.fillStyle='#6A655E';x.fillText('ANSWER THE QUESTION',P,84);ls('0px');
+    x.fillStyle='#000';let fs=92,lines;
+    do{x.font=`500 ${fs}px Times New Roman,Times,serif`;lines=wrapText(x,t.q,W-P*2);fs-=4}while(lines.length*fs*1.18>H-560&&fs>50);
+    const lh=(fs+4)*1.16;lines.forEach((l,i)=>x.fillText(l,P,300+i*lh));
+    x.fillStyle='#6A655E';x.fillRect(P,H-96,64,3);ls('4px');x.font='500 28px Helvetica Neue,Helvetica,Arial';x.fillText('TAP TO FLIP',P+86,H-84);ls('0px');
+  }else{
+    x.font='500 46px Times New Roman,Times,serif';const dl=wrapText(x,t.d,W-P*2),dlh=58;
+    let y=H-70-(dl.length-1)*dlh;x.fillStyle='#F2EEE7';dl.forEach((l,i)=>x.fillText(l,P,y+i*dlh));
+    const labY=y-74;ls('4px');x.font='500 26px Helvetica Neue,Helvetica,Arial';x.fillStyle='#8F8A82';x.fillText('DIAGNOSIS',P,labY);ls('0px');
+    const divY=labY-50;x.fillStyle='#2E2B28';x.fillRect(P,divY,W-P*2,2);
+    let fs=38,pl;do{x.font=`400 ${fs}px Helvetica Neue,Helvetica,Arial`;pl=wrapText(x,t.p,W-P*2);fs-=2}while(230+(pl.length-1)*(fs+2)*1.42>divY-50&&fs>22);
+    const plh=(fs+2)*1.42;x.fillStyle='#D8D3C9';pl.forEach((l,i)=>x.fillText(l,P,230+i*plh));
+  }
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=R.capabilities.getMaxAnisotropy();return tx;
+}
+const CT=G.cardText||[{q:'',p:'',d:''},{q:'',p:'',d:''}];
+const cards=['01','02'].map((n,i)=>{
+  const g=new THREE.Group(),geo=new THREE.PlaneGeometry(.72,1);
+  const fm=new THREE.MeshStandardMaterial({map:cardTex(1,n,CT[i]),roughness:.7,emissive:0xffffff,emissiveIntensity:0}),
+        bm=new THREE.MeshStandardMaterial({map:cardTex(0,n,CT[i]),roughness:.7,emissive:0xffffff,emissiveIntensity:0});
+  fm.emissiveMap=fm.map;bm.emissiveMap=bm.map;
+  /* both faces sit just above the table whichever way up the card lies, so a flipped card never sinks into the wood */
+  const f=new THREE.Mesh(geo,fm);f.rotation.x=-Math.PI/2;f.position.y=.0015;
+  const b=new THREE.Mesh(geo,bm);b.rotation.x=Math.PI/2;b.rotation.z=Math.PI;b.position.y=-.0015;
+  f.receiveShadow=b.receiveShadow=true;g.add(f,b);g.position.set(i?.5:-.5,.006,-.95);g.rotation.y=i?-.08:.1;scene.add(g);
+  g.userData={x:i?.5:-.5,f:0,m:[fm,bm]};return g;
+});
+const zp=new THREE.Vector3(),zl=new THREE.Vector3();
+
+/* pill bottle, broken reading glasses, pills */
+const bottle=new THREE.Group();bottle.position.set(1.95,0,-.45);scene.add(bottle);
+const btl=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.42,24),new THREE.MeshPhysicalMaterial({color:0x3a2f22,roughness:.2,transparent:true,opacity:.75,clearcoat:1}));btl.position.y=.21;btl.castShadow=true;
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.1,24),new THREE.MeshStandardMaterial({color:0xD8D3C9,roughness:.5}));cap.position.y=.47;cap.castShadow=true;
+bottle.add(btl,cap);
+const glasses=new THREE.Group();glasses.position.set(1.45,.012,-.1);glasses.rotation.y=.5;scene.add(glasses);
+const gm=new THREE.MeshStandardMaterial({color:0x2e2b28,metalness:.6,roughness:.3});
+const lens=new THREE.Mesh(new THREE.TorusGeometry(.1,.008,8,32),gm);lens.rotation.x=-Math.PI/2;glasses.add(lens);
+const arm=new THREE.Mesh(new THREE.BoxGeometry(.32,.008,.008),gm);arm.position.set(-.24,0,-.06);arm.rotation.y=.2;glasses.add(arm);
+const pills=[],pillGeo=new THREE.CapsuleGeometry(.022,.05,4,8),pillMat=new THREE.MeshStandardMaterial({color:0xE7E2D9,roughness:.4});
+for(let i=0;i<16;i++){const m=new THREE.Mesh(pillGeo,pillMat);m.castShadow=true;const a=Math.random()*1.6-.2+Math.PI,d=.2+Math.random()*.6;
+  m.userData={to:new THREE.Vector3(1.95+Math.cos(a)*d,.022,-.45+Math.sin(a)*d*.8),rz:Math.random()*3,del:Math.random()*.35};m.position.set(1.95,.2,-.45);m.visible=false;scene.add(m);pills.push(m)}
+
+/* a label on the bottle: sleeping pills */
+{const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle='#E2DCD1';x.fillRect(0,0,512,128);
+ x.fillStyle='#111';x.font='700 34px Helvetica Neue,Helvetica,Arial';if('letterSpacing' in x)x.letterSpacing='5px';x.fillText('SLEEPING PILLS',40,62);
+ x.font='500 22px Helvetica Neue,Helvetica,Arial';x.fillStyle='#5a544c';x.fillText('TAKE ONE AT BEDTIME',40,98);x.fillRect(0,8,512,3);x.fillRect(0,117,512,3);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+ const lab=new THREE.Mesh(new THREE.CylinderGeometry(.153,.153,.17,32,1,true,-1.2,2.4),new THREE.MeshStandardMaterial({map:t,roughness:.6}));lab.position.y=.2;lab.rotation.y=.35;bottle.add(lab)}
+
+/* hands: four fight over the bottle, then others sneak in for the pills. Real hand models (WebXR generic hand, MIT licence) in dark suit sleeves */
+const handSkin=new THREE.MeshStandardMaterial({color:0x4a443d,roughness:.62,metalness:.05}),
+  realSkin=new THREE.MeshStandardMaterial({color:0xa08a78,roughness:.58,metalness:0}),
+  sleeveM=new THREE.MeshStandardMaterial({color:0x0b0a09,roughness:.8}),cuffM=new THREE.MeshStandardMaterial({color:0xCFC9BE,roughness:.6});
+const fingerGeo=new THREE.CapsuleGeometry(.014,.058,4,8),thumbGeo=new THREE.CapsuleGeometry(.016,.045,4,8),palmGeo=new THREE.BoxGeometry(.11,.036,.11),
+  armGeo=new THREE.CylinderGeometry(.068,.078,2.6,16),cuffGeo=new THREE.CylinderGeometry(.062,.062,.07,18);
+const HANDS=[],handSrc={},HS=1.65,HZ=-.13;
+function makeHand(left=false){
+  const g=new THREE.Group(),fing=[];
+  const palm=new THREE.Mesh(palmGeo,handSkin);palm.position.z=.062;
+  const arm=new THREE.Mesh(armGeo,sleeveM);arm.rotation.x=Math.PI/2;arm.position.z=-1.3;
+  const cuff=new THREE.Mesh(cuffGeo,cuffM);cuff.rotation.x=Math.PI/2;cuff.position.z=-.012;
+  g.add(palm,arm,cuff);const prim=[palm];
+  [-.041,-.014,.013,.04].forEach((x,i)=>{const k=new THREE.Group();k.position.set(x,0,.116);const f=new THREE.Mesh(fingerGeo,handSkin);f.rotation.x=Math.PI/2;f.position.z=.043;
+    f.scale.set(1,i===0||i===3?.86:1,1);k.add(f);g.add(k);fing.push(k);prim.push(k)});
+  const th=new THREE.Group();th.position.set(.058,-.008,.035);const tm=new THREE.Mesh(thumbGeo,handSkin);tm.rotation.x=Math.PI/2;tm.position.z=.04;th.add(tm);g.add(th);prim.push(th);
+  g.traverse(o=>{if(o.isMesh)o.castShadow=true});g.visible=false;scene.add(g);
+  g.userData={fing,th,grip:-1,left,prim,arm,cuff};HANDS.push(g);realHand(g);return g;
+}
+/* swap the simple shapes for the real hand once it has loaded */
+function realHand(h){
+  const u=h.userData,src=handSrc[u.left?'left':'right'];if(!src||u.real)return;
+  const m=skClone(src),w=new THREE.Group();
+  /* the model's fingers run down -y with the palm to +z; here they run along +z, palm down */
+  w.rotation.set(-Math.PI/2,0,Math.PI,'ZYX');w.scale.setScalar(HS);w.position.z=HZ;w.add(m);h.add(w);
+  m.traverse(o=>{if(o.isMesh){o.material=realSkin;o.castShadow=true;o.frustumCulled=false}});
+  h.updateMatrixWorld(true);m.updateMatrixWorld(true);
+  const rq=m.getWorldQuaternion(new THREE.Quaternion()),bq=new THREE.Quaternion(),pn=new THREE.Vector3(0,0,1);
+  const bn=n=>m.getObjectByName(n),pos=(n,v)=>m.worldToLocal(bn(n).getWorldPosition(v));
+  const chain=(names,dir,k)=>names.map(n=>{const b=bn(n);if(!b)return null;b.getWorldQuaternion(bq);
+    const ax=new THREE.Vector3().crossVectors(dir,pn).normalize().applyQuaternion(rq).applyQuaternion(bq.clone().invert());
+    return {b,rest:b.quaternion.clone(),ax,k}}).filter(Boolean);
+  const F=[];['index','middle','ring','pinky'].forEach(f=>F.push(...chain([f+'-finger-phalanx-proximal',f+'-finger-phalanx-intermediate',f+'-finger-phalanx-distal'],new THREE.Vector3(0,-1,0),1)));
+  const t0=pos('thumb-metacarpal',new THREE.Vector3()),t1=pos('thumb-tip',new THREE.Vector3());
+  const T=chain(['thumb-phalanx-proximal','thumb-phalanx-distal'],t1.sub(t0).normalize(),1);
+  u.real={F,T,tipA:bn('index-finger-tip'),tipB:bn('thumb-tip')};u.prim.forEach(p=>p.visible=false);
+  u.cuff.position.z=HZ-.015;u.arm.position.z=HZ-1.33;u.grip=-1;
+}
+['left','right'].forEach(s=>binL('hand-'+s+'.glb').then(b=>new GLTFLoader().parse(b,MD,g=>{handSrc[s]=g.scene;HANDS.forEach(realHand)},()=>{})).catch(()=>{}));
+const _hq=new THREE.Quaternion();
+function poseHand(h,grip){
+  const u=h.userData;if(Math.abs(u.grip-grip)<.002)return;u.grip=grip;
+  if(u.real){u.real.F.forEach((j,i)=>j.b.quaternion.copy(j.rest).multiply(_hq.setFromAxisAngle(j.ax,.08+grip*(i%3===2?1.05:1.25))));
+    u.real.T.forEach(j=>j.b.quaternion.copy(j.rest).multiply(_hq.setFromAxisAngle(j.ax,grip*.75)));return}
+  u.fing.forEach((k,i)=>k.rotation.x=-.12+grip*(1.45+i*.05));
+  u.th.rotation.set(grip*.5,-.75+grip*.65,0);
+}
+/* where a pinched pill sits: between thumb and index fingertip */
+function pinch(h,v){const r=h.userData.real;if(!r){v.copy(tipLocal);return h.localToWorld(v)}h.updateMatrixWorld(true);r.tipA.getWorldPosition(v);r.tipB.getWorldPosition(_a);return v.add(_a).multiplyScalar(.5)}
+const fightHands=[-.2,-1.1,-2.05].map((a,i)=>{const h=makeHand(i===1);h.userData.dir=new THREE.Vector3(Math.cos(a),0,Math.sin(a));h.userData.home=new THREE.Vector3(1.95+Math.cos(a)*2.6,1.05,-.45+Math.sin(a)*2.6);h.userData.i=i;return h});
+const sneakHands=[0,1,2].map(i=>{const h=makeHand(i===1);h.userData.s={on:false,t0:0,P:3,pill:null,home:new THREE.Vector3(),tw:new THREE.Vector3(),tc:new THREE.Vector3(),took:false};return h});
+const dealHands=[0,1].map(i=>makeHand(i===0));
+const hv=new THREE.Vector3(),hw=new THREE.Vector3(),hc=new THREE.Vector3(),tipLocal=new THREE.Vector3(0,-.012,.17);
+
+/* the back door: the man with the cash slips out */
+function door(x,z,ry=0){
+  const g=new THREE.Group();g.position.set(x,-1.5,z);g.rotation.y=ry;scene.add(g);
+  const fm=new THREE.MeshStandardMaterial({color:0x1c1a18,roughness:.6,emissive:0x8f8a82,emissiveIntensity:.18});
+  [[-.62,1.2,.08,2.5],[.62,1.2,.08,2.5]].forEach(([px,py,w,h])=>{const p=new THREE.Mesh(new THREE.BoxGeometry(w,h,.18),fm);p.position.set(px,py,0);g.add(p)});
+  const lintel=new THREE.Mesh(new THREE.BoxGeometry(1.32,.1,.18),fm);lintel.position.set(0,2.45,0);g.add(lintel);
+  const lightM=new THREE.MeshBasicMaterial({color:BONE.clone(),transparent:true,opacity:1});
+  const light=new THREE.Mesh(new THREE.PlaneGeometry(1.24,2.46),lightM);light.position.set(0,1.2,-.06);g.add(light);
+  const hinge=new THREE.Group();hinge.position.set(-.58,0,.02);g.add(hinge);
+  const leaf=new THREE.Mesh(new THREE.BoxGeometry(1.16,2.38,.06),new THREE.MeshStandardMaterial({color:0x0f0e0d,roughness:.5,metalness:.2}));leaf.position.set(.58,1.2,0);leaf.castShadow=true;hinge.add(leaf);
+  const knob=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),new THREE.MeshStandardMaterial({color:0x8f8a82,metalness:.9,roughness:.2}));knob.position.set(1.02,1.15,.05);hinge.add(knob);
+  const pl=new THREE.PointLight(0xf2eee7,0,9,2);pl.position.set(0,1.3,.6);g.add(pl);
+  g.userData={hinge,lightM,pl,open:0,aim:0};return g;
+}
+const backDoor=door(3.4,-4.8,-.35);
+const thief=figure(1);thief.position.set(3.1,-.95,-4.2);scene.add(thief);
+person(thief,'business_male_04.fbx','m015',{tint:0x3a3530,pelvis:[0,.4,0],hf:[0,-.11,-.17],pose:crouched,done:g=>{const B=g.userData.B;g.updateMatrixWorld(true);
+  bags.forEach((b,i)=>{const hw=wp(B[i?'L_Hand':'R_Hand'],new THREE.Vector3());b.userData.hold.copy(g.worldToLocal(hw)).add(new THREE.Vector3(0,-.36,0))})}});
+/* his demonic smile: a lit grin and slit eyes, the only part of him you can see clearly */
+const grinM=new THREE.MeshBasicMaterial({color:RED.clone().multiplyScalar(2.4),transparent:true,opacity:1});
+{const h=thief.userData.head;
+ const grin=new THREE.Mesh(new THREE.TorusGeometry(.13,.014,8,40,Math.PI*.92),grinM);grin.rotation.z=Math.PI+Math.PI*.04;grin.position.set(0,-.02,.245);grin.scale.set(1,.62,1);h.add(grin);
+ [-1,1].forEach(sd=>{const e=new THREE.Mesh(new THREE.BoxGeometry(.075,.014,.01),grinM);e.position.set(sd*.085,.07,.255);e.rotation.z=sd*.32;h.add(e)});}
+/* two sacks of cash, stuffed so full the bills poke out */
+const bagM=new THREE.MeshStandardMaterial({color:0x3a342c,roughness:.85}),billM=new THREE.MeshStandardMaterial({color:0x8c9a74,roughness:.6,emissive:0x3c4430,emissiveIntensity:.5,side:THREE.DoubleSide});
+const billGeo=new THREE.BoxGeometry(.17,.004,.08);
+const bags=[[2.5,-3.7],[3.75,-3.85]].map(([x,z],i)=>{
+  const g=new THREE.Group();g.position.set(x,-1.27,z);scene.add(g);
+  const sack=new THREE.Mesh(new THREE.SphereGeometry(.24,16,12),bagM);sack.scale.set(1,1.05,1);sack.castShadow=true;g.add(sack);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.05,.11,.12,12),bagM);neck.position.y=.27;g.add(neck);
+  for(let j=0;j<6;j++){const b=new THREE.Mesh(billGeo,billM);const a=j/6*6.283+i;b.position.set(Math.cos(a)*.07,.34+Math.random()*.06,Math.sin(a)*.07);b.rotation.set(Math.random()*.6+.5,a,Math.random()*.8-.4);g.add(b)}
+  g.userData.home=g.position.clone();g.userData.hold=new THREE.Vector3(i?.55:-.55,-.05,.12);return g});
+/* a few bills already spilled on the floor */
+for(let j=0;j<7;j++){const b=new THREE.Mesh(billGeo,billM);b.position.set(2.4+Math.random()*1.6,-1.495,-3.4-Math.random()*.8);b.rotation.y=Math.random()*3;scene.add(b);b.userData.floorBill=1}
+const bagW=new THREE.Vector3();
+
+/* three doors: behind the client's chair. Door 01 is on the left once he turns around */
+const DZ=12,doorX=[3.3,0,-3.3];
+const doors=doorX.map(x=>{const d=door(x,DZ,Math.PI);d.userData.rise=0;d.position.y=-4.4;return d});
+const dSeg=G.dSeg||[[.18,.42],[.42,.66],[.66,.9]],TAN24=Math.tan(24*Math.PI/180);
+/* each verdict is cut into a blackened steel plate screwed to its door, the letters filled in bone */
+const PW=.9,PH=1.25,PS=1600,PY=1.3;
+const vData=[...(document.querySelectorAll?document.querySelectorAll('.verdict'):[])].map(a=>[a.querySelector('.k').textContent.trim(),a.querySelector('h3').textContent.trim(),a.querySelector('p').textContent.trim()]);
+const voiceF=(getComputedStyle(document.documentElement).getPropertyValue('--font-voice')||'').trim()||'"Times New Roman",Times,serif',sansF='"Helvetica Neue",Helvetica,Arial,sans-serif';
+function wrapLines(x,txt,w){const out=[];let ln='';txt.split(/\s+/).forEach(wd=>{const tt=ln?ln+' '+wd:wd;if(ln&&x.measureText(tt).width>w){out.push(ln);ln=wd}else ln=tt});if(ln)out.push(ln);return out}
+function engrave(x,txt,px,py,fill){x.fillStyle='rgba(0,0,0,.85)';x.fillText(txt,px-1.5,py-2.5);x.fillStyle='rgba(255,246,230,.18)';x.fillText(txt,px+1.2,py+1.8);x.fillStyle=fill;x.fillText(txt,px,py)}
+function plateTex(i,[k,h,p]){
+  const W=Math.round(PW*PS),H=Math.round(PH*PS),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#3b3733');gr.addColorStop(.55,'#272421');gr.addColorStop(1,'#322e2a');x.fillStyle=gr;x.fillRect(0,0,W,H);
+  let sd=i*977+13;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let j=0;j<1100;j++){x.fillStyle=rnd()>.5?`rgba(255,248,235,${.015+rnd()*.045})`:`rgba(0,0,0,${.03+rnd()*.06})`;x.fillRect(0,rnd()*H,W,1+rnd()*2)}
+  x.lineWidth=12;x.strokeStyle='rgba(255,248,235,.22)';x.beginPath();x.moveTo(6,H-6);x.lineTo(6,6);x.lineTo(W-6,6);x.stroke();
+  x.strokeStyle='rgba(0,0,0,.75)';x.beginPath();x.moveTo(W-6,6);x.lineTo(W-6,H-6);x.lineTo(6,H-6);x.stroke();
+  const m=Math.round(W*.08);x.lineWidth=4;x.strokeStyle='rgba(0,0,0,.8)';x.strokeRect(m-2,m-3,W-2*m,H-2*m);x.strokeStyle='rgba(230,223,211,.5)';x.strokeRect(m,m,W-2*m,H-2*m);
+  [[m/2,m/2],[W-m/2,m/2],[m/2,H-m/2],[W-m/2,H-m/2]].forEach(([sx,sy],j)=>{const r=W*.021,g2=x.createRadialGradient(sx-r*.35,sy-r*.35,1,sx,sy,r);g2.addColorStop(0,'#c2bbaf');g2.addColorStop(1,'#3a3631');
+    x.fillStyle=g2;x.beginPath();x.arc(sx,sy,r,0,6.283);x.fill();x.save();x.translate(sx,sy);x.rotate(.6+j*.9);x.fillStyle='#161412';x.fillRect(-r*.8,-r*.12,r*1.6,r*.24);x.restore()});
+  /* the words, as the page has them: the verdict line, the heading, the paragraph */
+  const pad=m+Math.round(W*.05),tw=W-2*pad,avail=H-2*pad,ki=k.search(/[✕×]/),kn=ki>=0?k.slice(0,ki+1).trim():k,kv=ki>=0?k.slice(ki+1).trim():'';
+  let ts=W*.094,bs=W*.043,ls=W*.028,tl,bl,tot;
+  for(let n=0;n<30;n++){x.font=`500 ${ts}px ${voiceF}`;tl=wrapLines(x,h,tw);x.font=`400 ${bs}px ${sansF}`;bl=wrapLines(x,p,tw);
+    tot=ls*1.2+ls*2.4+tl.length*ts*1.1+ts*.55+bl.length*bs*1.5;if(tot<=avail)break;ts*=.96;bs*=.96;ls*=.97}
+  let y=pad+(avail-tot)/2+ls;x.textBaseline='alphabetic';
+  x.font=`600 ${ls}px ${sansF}`;if('letterSpacing' in x)x.letterSpacing=`${Math.round(ls*.22)}px`;
+  const kU=kn.toUpperCase();engrave(x,kU,pad,y,'#a39d93');if(kv){const kw=x.measureText(kU+' ').width;engrave(x,kv.toUpperCase(),pad+kw,y,'#ff5a46')}
+  if('letterSpacing' in x)x.letterSpacing='0px';
+  y+=ls*1.2;x.fillStyle='rgba(0,0,0,.8)';x.fillRect(pad,y-1,tw*.22,3);x.fillStyle='rgba(230,223,211,.45)';x.fillRect(pad,y+2,tw*.22,2);y+=ls*1.2;
+  x.font=`500 ${ts}px ${voiceF}`;tl.forEach(l=>{y+=ts*1.1;engrave(x,l,pad,y-ts*.18,'#efe8dc')});y+=ts*.55;
+  x.font=`400 ${bs}px ${sansF}`;bl.forEach(l=>{y+=bs*1.5;engrave(x,l,pad,y-bs*.4,'#d9d2c6')});
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=R.capabilities.getMaxAnisotropy();return tx;
+}
+const plateBackM=new THREE.MeshStandardMaterial({color:0x1a1816,metalness:.7,roughness:.35});
+doors.forEach((d,i)=>{if(!vData[i])return;const tx=plateTex(i,vData[i]);
+  const pm=new THREE.MeshStandardMaterial({map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.5,metalness:.45,roughness:.38});
+  const back=new THREE.Mesh(new THREE.BoxGeometry(PW+.04,PH+.04,.008),plateBackM);back.position.set(.58,PY,.034);d.userData.hinge.add(back);
+  const plate=new THREE.Mesh(new THREE.PlaneGeometry(PW,PH),pm);plate.position.set(.58,PY,.0385);d.userData.hinge.add(plate);d.userData.plate=plate});
+const plateLight=new THREE.PointLight(0xffe6c8,0,3.6,2);scene.add(plateLight);
+
+/* the weapon room behind door 3: four racks, a label over each */
+const armory=new THREE.Group();armory.position.set(-3.3,-1.5,DZ+4.6);armory.rotation.y=Math.PI;armory.visible=false;scene.add(armory);
+const metalM=new THREE.MeshStandardMaterial({color:0x8f8a82,metalness:.85,roughness:.3}),gripM=new THREE.MeshStandardMaterial({color:0x2a2420,roughness:.7});
+function weapon(kind){
+  const g=new THREE.Group(),cyl=(r,l,m,x,y=0)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,10),m);c.rotation.z=Math.PI/2;c.position.set(x,y,0);g.add(c);return c},
+    box=(w,h,d,m,x,y=0)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,0);g.add(b);return b};
+  if(kind==='rifle'){box(.26,.09,.04,gripM,-.34,-.01);box(.36,.07,.05,metalM,-.03);cyl(.013,.42,metalM,.36);cyl(.022,.16,metalM,-.03,.07);box(.04,.11,.04,metalM,.0,-.08)}
+  else if(kind==='sword'){box(.62,.05,.008,metalM,.12);const tip=new THREE.Mesh(new THREE.ConeGeometry(.025,.09,4),metalM);tip.rotation.z=-Math.PI/2;tip.position.x=.47;tip.scale.z=.3;g.add(tip);box(.03,.15,.04,metalM,-.21);cyl(.018,.18,gripM,-.32)}
+  else if(kind==='axe'){cyl(.014,.78,gripM,0);box(.11,.2,.02,metalM,.34,.06)}
+  else{cyl(.011,.86,gripM,0);const tip=new THREE.Mesh(new THREE.ConeGeometry(.03,.16,6),metalM);tip.rotation.z=-Math.PI/2;tip.position.x=.5;g.add(tip)}
+  g.traverse(o=>{if(o.isMesh)o.castShadow=true});return g;
+}
+const rackNames=['Strategy','Conversion','Creative','Tech'],rackKinds=[['spear','axe','spear','axe','spear'],['rifle','rifle','rifle','rifle','rifle'],['sword','sword','axe','sword','sword'],['rifle','spear','rifle','sword','rifle']];
+const racks3=rackNames.map((n,i)=>{
+  const g=new THREE.Group();g.position.x=(i-1.5)*1.15;armory.add(g);
+  const bm=new THREE.MeshStandardMaterial({color:0x141210,roughness:.8,emissive:0xf2eee7,emissiveIntensity:0});
+  const board=new THREE.Mesh(new THREE.BoxGeometry(1,1.95,.05),bm);board.position.y=1.15;board.receiveShadow=true;g.add(board);
+  rackKinds[i].forEach((k,j)=>{const w=weapon(k);w.position.set(-.02,1.88-j*.36,.07);w.rotation.z=(j%2?.05:-.05);g.add(w);
+    [-.3,.3].forEach(px=>{const peg=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.08,6),metalM);peg.rotation.x=Math.PI/2;peg.position.set(px,1.84-j*.36,.06);g.add(peg)})});
+  const c=document.createElement('canvas');c.width=512;c.height=160;const x=c.getContext('2d');
+  x.fillStyle='#F2EEE7';x.font='600 60px Helvetica Neue,Helvetica,Arial';if('letterSpacing' in x)x.letterSpacing='10px';x.textAlign='center';x.fillText(n.toUpperCase(),256,84);
+  x.font='500 28px Helvetica Neue,Helvetica,Arial';x.fillStyle='#8F8A82';if('letterSpacing' in x)x.letterSpacing='4px';x.fillText('5 WEAPONS',256,134);
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
+  const lm=new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,color:0x8f8a82});
+  const lab=new THREE.Mesh(new THREE.PlaneGeometry(1,.31),lm);lab.position.set(0,2.42,.02);g.add(lab);
+  /* the menu breakdown: one tag under each weapon, revealed on hover, tap or scroll */
+  const mc=document.createElement('canvas');mc.width=512;mc.height=1000;const mx=mc.getContext('2d');
+  (G.rackText?.[i]?.[1]||[]).forEach((it,j)=>{const yy=1000-Math.round(((1.88-j*.36-.15)-.175)/1.95*1000);
+    mx.fillStyle='rgba(0,0,0,.82)';mx.fillRect(10,yy-44,492,66);mx.fillStyle='#FF3A26';mx.fillRect(10,yy-44,7,66);
+    mx.fillStyle='#F2EEE7';let fs=40;do{mx.font=`500 ${fs}px Helvetica Neue,Helvetica,Arial`;fs-=2}while(mx.measureText(it).width>452&&fs>24);mx.fillText(it,34,yy+2)});
+  const mt=new THREE.CanvasTexture(mc);mt.colorSpace=THREE.SRGBColorSpace;mt.anisotropy=R.capabilities.getMaxAnisotropy();
+  const mm=new THREE.MeshBasicMaterial({map:mt,transparent:true,opacity:0,depthWrite:false});
+  const menu=new THREE.Mesh(new THREE.PlaneGeometry(1,1.95),mm);menu.position.set(0,1.15,.13);g.add(menu);
+  g.userData={bm,lm,mm,on:0,rv:0};return g;
+});
+const armLight=new THREE.PointLight(0xf2eee7,0,9,2);armLight.position.set(0,2.6,1.6);armory.add(armLight);
+const rackLight=new THREE.PointLight(0xffe6c8,0,4,2);rackLight.position.set(0,1.6,.9);armory.add(rackLight);
+
+/* the rifle the client picks up: it rides at the bottom of the frame until it fires */
+scene.add(cam);
+const rifle=new THREE.Group();rifle.position.set(.3,-.8,-.75);rifle.visible=false;cam.add(rifle);
+{const gunM=new THREE.MeshStandardMaterial({color:0x1c1a18,metalness:.75,roughness:.32,emissive:0x0f0e0d}),woodM=new THREE.MeshStandardMaterial({color:0x2a2420,roughness:.6,emissive:0x0c0a08});
+ const b=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);rifle.add(o)},c=(r,l,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,14),m);o.rotation.x=Math.PI/2;o.position.set(x,y,z);rifle.add(o)};
+ b(.06,.1,.3,woodM,0,-.02,.2);b(.07,.08,.32,gunM,0,0,-.1);c(.014,.56,gunM,0,.01,-.52);c(.026,.2,gunM,0,.075,-.1);b(.04,.12,.06,gunM,0,-.1,-.06);b(.05,.05,.24,woodM,0,-.03,-.36)}
+rifle.rotation.y=.07;
+const flashTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),gr=x.createRadialGradient(64,64,0,64,64,64);
+  gr.addColorStop(0,'rgba(255,240,220,1)');gr.addColorStop(.25,'rgba(255,120,60,.9)');gr.addColorStop(1,'rgba(255,40,20,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+const flash=new THREE.Sprite(new THREE.SpriteMaterial({map:flashTex,...ADD,opacity:0}));flash.position.set(0,.01,-.86);flash.scale.setScalar(.35);rifle.add(flash);
+const flashLight=new THREE.PointLight(0xff7a40,0,6,2);flashLight.position.set(0,.05,-.9);rifle.add(flashLight);
+let shotSeen=0,flashT=-9;
+
+/* the bullet and the five weeks it flies through */
+const bullet=new THREE.Group();bullet.rotation.y=Math.PI;scene.add(bullet);
+const slug=new THREE.Mesh(new THREE.CapsuleGeometry(.05,.16,6,12),new THREE.MeshBasicMaterial({color:RED.clone().multiplyScalar(2.2)}));slug.rotation.x=Math.PI/2;bullet.add(slug);
+const trail=new THREE.Mesh(new THREE.CylinderGeometry(.006,.035,7,8,1,true),new THREE.ShaderMaterial({...ADD,uniforms:{uA:{value:0}},
+  vertexShader:`varying float vY;void main(){vY=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform float uA;varying float vY;void main(){gl_FragColor=vec4(vec3(1.,.23,.15)*pow(vY,2.)*1.6*uA,1.);}`}));
+trail.rotation.x=-Math.PI/2;trail.position.z=3.6;bullet.add(trail);
+const bulletLight=new THREE.PointLight(0xff3a26,0,6,2);bullet.add(bulletLight);
+const Z0=DZ+1,Z1=DZ+56,ringsZ=[22,32,42,52,62];
+const rings=ringsZ.map(z=>{const m=new THREE.Mesh(new THREE.TorusGeometry(1.5,.016,8,96),new THREE.MeshBasicMaterial({color:BONE.clone(),...ADD,opacity:.35}));m.position.set(0,.2,z);scene.add(m);return m});
+/* streaks: the corridor the bullet tears through */
+const sn=mobile?260:600,sp=new Float32Array(sn*6);
+for(let i=0;i<sn;i++){const a=Math.random()*6.283,r=2+Math.random()*7,z=Z0+Math.random()*(Z1-Z0+10),l=.4+Math.random()*1.6;
+  sp.set([Math.cos(a)*r,.2+Math.sin(a)*r*.6,z,Math.cos(a)*r,.2+Math.sin(a)*r*.6,z+l],i*6)}
+const sgeo=new THREE.BufferGeometry();sgeo.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const streakMat=new THREE.LineBasicMaterial({color:0x8f8a82,...ADD,opacity:.0});scene.add(new THREE.LineSegments(sgeo,streakMat));
+
+/* a scene for each week, beside its ring: the chair, the fireplace, the anvil, the finished piece, the grindstone */
+const darkM=new THREE.MeshStandardMaterial({color:0x1c1a18,roughness:.7}),stoneM=new THREE.MeshStandardMaterial({color:0x2e2b28,roughness:.95}),
+  logM=new THREE.MeshStandardMaterial({color:0x3a2a1e,roughness:.9}),ironM=new THREE.MeshStandardMaterial({color:0x3a3733,metalness:.8,roughness:.35});
+const bx=(g,w,h,d,m,x,y,z,ry=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.rotation.y=ry;o.castShadow=o.receiveShadow=true;g.add(o);return o};
+const weeks=ringsZ.map((z,i)=>{
+  const g=new THREE.Group();g.position.set(-2.4,-1.5,z+1.5);g.rotation.y=Math.PI+.5;g.visible=false;scene.add(g);
+  const L=new THREE.PointLight(i===1?0xff7a30:0xf2eee7,0,5,2);L.position.set(0,1.6,.7);g.add(L);g.userData={L,i,on:0};
+  if(i===0){/* confess: the chair under a bare bulb */
+    bx(g,.5,.06,.5,darkM,0,.5,0);bx(g,.5,.6,.05,darkM,0,.83,-.23);[[-.22,-.22],[.22,-.22],[-.22,.22],[.22,.22]].forEach(([x,z])=>bx(g,.04,.5,.04,darkM,x,.25,z));
+    const bl=new THREE.Mesh(new THREE.SphereGeometry(.06,12,8),new THREE.MeshBasicMaterial({color:BONE.clone().multiplyScalar(3)}));bl.position.set(0,1.75,.05);g.add(bl);g.userData.glow=bl;
+    const cd=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,1.4,4),darkM);cd.position.set(0,2.47,.05);g.add(cd);L.position.set(0,1.65,.05)}
+  if(i===1){/* fireplace: a stone hearth, logs and a live fire */
+    bx(g,1.3,.12,.5,stoneM,0,.06,0);bx(g,.18,1,.5,stoneM,-.56,.6,0);bx(g,.18,1,.5,stoneM,.56,.6,0);bx(g,1.4,.16,.56,stoneM,0,1.16,0);bx(g,1,.9,.06,stoneM,0,.6,-.24);
+    [[0,.18,0,.2],[0,.18,.06,-.25],[0,.27,.02,1.4]].forEach(([x,y,z,ry])=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.62,8),logM);l.rotation.set(0,ry,Math.PI/2);l.position.set(x,y,z);g.add(l)});
+    const fl=[];for(let k=0;k<5;k++){const f=new THREE.Mesh(new THREE.ConeGeometry(.08,.34,8),new THREE.MeshBasicMaterial({color:new THREE.Color(k%2?0xff5a20:0xffa040).multiplyScalar(1.6),...ADD,opacity:.9}));f.position.set(-.24+k*.12,.4,.02);g.add(f);fl.push(f)}
+    g.userData.flames=fl;L.position.set(0,.6,.5)}
+  if(i===2){/* hammer: the anvil and a hammer that keeps striking */
+    bx(g,.3,.36,.24,ironM,0,.18,0);bx(g,.62,.14,.26,ironM,.04,.43,0);const horn=new THREE.Mesh(new THREE.ConeGeometry(.09,.3,10),ironM);horn.rotation.z=Math.PI/2;horn.position.set(.5,.43,0);g.add(horn);
+    const hp=new THREE.Group();hp.position.set(-.55,.52,0);g.add(hp);const hd=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.55,8),logM);hd.rotation.z=Math.PI/2;hd.position.x=.27;hp.add(hd);
+    bx(hp,.1,.18,.1,ironM,.52,0,0);g.userData.hammer=hp;
+    const sp=[];for(let k=0;k<10;k++){const m=new THREE.Mesh(new THREE.SphereGeometry(.012,6,4),new THREE.MeshBasicMaterial({color:new THREE.Color(0xffb060).multiplyScalar(2.5),...ADD,opacity:0}));g.add(m);sp.push({m,v:new THREE.Vector3((Math.random()-.5)*1.6,1+Math.random()*1.2,(Math.random()-.5)*1.6)})}g.userData.sparks=sp}
+  if(i===3){/* finale: the finished piece on an easel */
+    [[-.28,.2],[.28,-.2]].forEach(([x,rz])=>{const l=bx(g,.04,1.5,.04,logM,x,.72,0);l.rotation.z=rz});bx(g,.04,1.3,.04,logM,0,.62,-.3).rotation.x=-.25;
+    bx(g,.82,.62,.05,new THREE.MeshStandardMaterial({color:0x8f7a52,metalness:.7,roughness:.35}),0,1.15,.05);
+    const c=document.createElement('canvas');c.width=256;c.height=192;const x=c.getContext('2d');const gr=x.createLinearGradient(0,0,256,192);gr.addColorStop(0,'#0f0e0d');gr.addColorStop(1,'#2e2b28');x.fillStyle=gr;x.fillRect(0,0,256,192);
+    x.fillStyle='#FF3A26';x.beginPath();x.arc(150,90,44,0,6.283);x.fill();x.fillStyle='#F2EEE7';x.fillRect(36,140,150,6);x.fillRect(36,156,96,6);
+    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const art=new THREE.Mesh(new THREE.PlaneGeometry(.72,.52),new THREE.MeshBasicMaterial({map:t}));art.position.set(0,1.15,.08);g.add(art);L.position.set(0,1.5,.9)}
+  if(i===4){/* refine: a grindstone that spins, throwing sparks */
+    bx(g,.08,.6,.08,logM,-.2,.3,0);bx(g,.08,.6,.08,logM,.2,.3,0);
+    const wh=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.1,28),stoneM);wh.rotation.z=Math.PI/2;wh.position.set(0,.66,0);wh.castShadow=true;g.add(wh);
+    const blade=bx(g,.5,.04,.008,metalM,.02,.95,.1);blade.rotation.z=-.5;g.userData.wheel=wh;
+    const sp=[];for(let k=0;k<10;k++){const m=new THREE.Mesh(new THREE.SphereGeometry(.01,6,4),new THREE.MeshBasicMaterial({color:new THREE.Color(0xffc070).multiplyScalar(2.5),...ADD,opacity:0}));g.add(m);sp.push({m,v:new THREE.Vector3(.6+Math.random()*.8,.6+Math.random()*.9,(Math.random()-.5)*.4)})}g.userData.sparks=sp;g.userData.sparkO=new THREE.Vector3(.1,.92,.1)}
+  return g;
+});
+
+/* camera keyframes per chapter: [position, look-at] */
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const K=[
+  [V(2.2,2.5,5.8),V(-2.1,.2,-.4)],       // confession
+  [V(0,1.12,1.86),V(0,-.05,-.2)],        // diagnosis: the client's eyes, looking down at the desk (set from his real eyes once he loads)
+  [V(3.9,1.0,1.5),V(1.2,.0,-.6)],        // origin: pills
+  [V(.15,.74,2.15),V(1.0,1.0,-2.5)],     // leak: the client looks up at Genma, the thief behind him
+  null,                                   // inventory: through door 3 (see key)
+  null,                                   // oath: stand, turn, face three doors (see key)
+  null,                                   // process: ride the bullet
+  [V(-5,3.2,48),V(0,.2,58)],             // trophies
+  [V(0,30,26),V(0,0,34)],                // exhibition: the whole den from above
+  [V(0,1.18,2.55),V(0,1.0,-2)],          // deal: across from Genma
+  [V(0,1.12,.55),V(0,1.06,-2)],          // headman
+  [V(0,1.0,.9),V(0,1.0,-2)]              // end
+];
+const PROC=6;
+const camPos=V(2.2,2.5,5.8),camLook=V(-2.1,.2,-.4),tp=V(),tl=V(),np=V(),nl=V(),bp=V();
+function key(i,t,outP,outL){
+  if(i===PROC){/* the bullet waits at the door until the shot, then flies to the ring of the step you're reading */
+    const z=G.shot&&t>0?ringsZ[G.step]-3:Z0;bp.set(0,.2,z);outP.set(-.7,.55,z-2.6);outL.set(0,.15,z+6);return}
+  if(i===3){/* from the client's chair, looking up at Genma; narrow screens favour the man behind him */
+    if(cam.aspect>1.1){outP.copy(K[3][0]);outL.copy(K[3][1])}else{outP.set(.5,.74,2.15);outL.set(2.3,.6,-3.5)}return}
+  if(i===4){/* door 3 opens and the camera walks through it into the weapon room */
+    const a=sm(cl(t/.3));
+    outP.set(-3.45,.75-.25*a,DZ-5.5+6.5*a);outL.set(-3.3,.45-.55*a,DZ+6);return}
+  if(i===5){/* the client gets up, turns around, and three doors rise; at the end he walks to door 03 */
+    const O=G.oath||0,up=sm(cl(O/.05)),turn=sm(cl((O-.03)/.09)),walk=sm(cl((O-.92)/.08)),a=turn*Math.PI;
+    const y=.9+.42*up,z=2.15+.15*up+3.05*walk;outP.set(0,y,z);
+    const ly=.97+(.4-.97)*turn,dx=doorX[G.verdict]*(cam.aspect>1.1?.3:.62)*walk;
+    outL.set(Math.sin(a)*4+dx,ly,z-Math.cos(a)*4);return}
+  if(i===2){
+    const k=sm(cl(t/.6))*(cam.aspect>1.1?1:.55);outP.set(3.95-1.15*k,1.05-.12*k,1.6-1.22*k);
+    /* the bottle sits right of the copy on wide screens, centred on narrow ones */
+    oc.set(1.78,.3,-.5);of.subVectors(oc,outP);const d=of.length();of.normalize();orr.crossVectors(of,UP).normalize();
+    const sh=cam.aspect>1.1?.42*d*.4452*cam.aspect:0;outL.copy(oc).addScaledVector(orr,-sh);return;
+  }
+  outP.copy(K[i][0]);outL.copy(K[i][1]);
+}
+const oc=V(),of=V(),orr=V(),UP=V(0,1,0);
+/* confession to diagnosis: circle round the client, look him in the face, then turn into his eyes */
+const oa=V(),ob=V();
+function orbitIn(b,outP,outL){
+  const C=clientHead,S=K[0][0],th0=Math.atan2(S.x-C.x,S.z-C.z),r0=Math.hypot(S.x-C.x,S.z-C.z),th1=Math.PI*.8,r1=1.1,y1=C.y+.1;
+  const u=sm(cl(b/.7)),th=th0+(th1-th0)*u,r=r0+(r1-r0)*u;
+  outP.set(C.x+Math.sin(th)*r,S.y+(y1-S.y)*u,C.z+Math.cos(th)*r);outL.lerpVectors(K[0][1],C,sm(cl(b/.4)));
+  const v=sm(cl((b-.7)/.3));if(v<=0)return;
+  /* gaze: from his face, turning round to the desk */
+  oa.subVectors(C,outP);ob.subVectors(K[1][1],K[1][0]);
+  const y0=Math.atan2(oa.x,oa.z),p0=Math.atan2(oa.y,Math.hypot(oa.x,oa.z)),p1=Math.atan2(ob.y,Math.hypot(ob.x,ob.z));
+  let yb=Math.atan2(ob.x,ob.z);while(yb-y0>Math.PI)yb-=2*Math.PI;while(yb-y0<-Math.PI)yb+=2*Math.PI;
+  const ya=y0+(yb-y0)*v,pa=p0+(p1-p0)*v;outP.lerp(K[1][0],v);
+  outL.set(outP.x+Math.sin(ya)*Math.cos(pa)*3,outP.y+Math.sin(pa)*3,outP.z+Math.cos(ya)*Math.cos(pa)*3);
+}
+
+/* post: bloom, then film grain, vignette and a glitch kick */
+const comp=new EffectComposer(R);comp.addPass(new RenderPass(scene,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.5,.5,.88);comp.addPass(bloom);
+const film=new ShaderPass({uniforms:{tDiffuse:{value:null},uAmt:{value:0},uT:{value:0}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform sampler2D tDiffuse;uniform float uAmt,uT;varying vec2 vUv;float h(float n){return fract(sin(n)*43758.5453);}
+  float h2(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+  void main(){vec2 uv=vUv;float fr=floor(uT*24.),row=floor(uv.y*60.);float j=step(1.-uAmt*.35,h(row+fr*7.1));
+  uv.x+=(h(row*1.7+fr)-.5)*.06*uAmt*j;vec2 d=uv-.5;float k=uAmt*.018;
+  vec3 c=vec3(texture2D(tDiffuse,uv+d*k).r,texture2D(tDiffuse,uv).g,texture2D(tDiffuse,uv-d*k).b);
+  c*=1.-dot(d,d)*1.1;c+=(h2(vUv*vec2(913.,577.)+fr)-.5)*.045;gl_FragColor=vec4(c,1.);}`});
+comp.addPass(film);comp.addPass(new OutputPass());
+
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight)});
+
+const clock=new THREE.Clock(),ease=(a,b,k)=>a+(b-a)*k,cl=x=>Math.min(1,Math.max(0,x)),sm=x=>x*x*(3-2*x);
+let mx=0,my=0,lampA=1,last=0;
+function tickF(){
+  const t=clock.getElapsedTime(),dt=Math.min(.05,t-last);last=t;
+  const still=G.reduce,ci=Math.min(G.ch,K.length-1),ct=G.t;
+  /* where the camera should be: this chapter's key, easing into the next near the end */
+  key(ci,ct,tp,tl);
+  const QZ=G.qz||0;
+  if(ci<K.length-1&&ci!==PROC&&ci!==PROC-1){const b=ci===1?sm(cl((QZ-.93)/.07)):ci===4?sm(cl(((G.rz||0)-.94)/.06)):ci===2?sm(cl((ct-.88)/.12)):ci===3?sm(cl((ct-.8)/.2)):sm(cl((ct-.62)/.38));if(b>0){if(ci===0)orbitIn(b,tp,tl);else{key(ci+1,0,np,nl);tp.lerp(np,b);tl.lerp(nl,b)}}}
+  /* question cards: zoom in on the first, glide to the second, pull back out */
+  const zw=ci===1?sm(cl((QZ-.03)/.09))*(1-sm(cl((QZ-.9)/.06))):0,zs=sm(cl((QZ-.49)/.1));
+  if(zw>0){
+    const a=cards[0].position,b=cards[1].position,cx=a.x+(b.x-a.x)*zs,cy=a.y+(b.y-a.y)*zs,cz=a.z+(b.z-a.z)*zs;
+    const d=Math.max(1.87,(.72/.86)/cam.aspect/.8904)+Math.sin(zs*Math.PI)*.45;
+    zp.set(cx,cy+d*Math.cos(.2),cz+d*Math.sin(.2));zl.set(cx,cy,cz-.01);tp.lerp(zp,zw);tl.lerp(zl,zw);
+  }
+  /* weapon racks: walk up to each in turn, then step back out */
+  const RZ=G.rz||0,rzw=ci===4?sm(cl((RZ-.03)/.06))*(1-sm(cl((RZ-.9)/.04))):0;
+  if(rzw>0){
+    const rf=[.3,.52,.74].reduce((a,bd)=>a+sm(cl((RZ-bd+.04)/.08)),0),fr=rf-Math.floor(rf);
+    const rxw=-3.3+(1.5-rf)*1.15,d=Math.max(3.4,.66/(Math.tan(24*Math.PI/180)*cam.aspect))+Math.sin(fr*Math.PI)*.5;
+    zp.set(rxw,-.17,DZ+4.53-d);zl.set(rxw,-.24,DZ+4.6);tp.lerp(zp,rzw);tl.lerp(zl,rzw);
+  }
+  if(ci===PROC-1){const b=sm(cl((ct-.75)/.25));if(b>0){key(PROC,0,np,nl);tp.lerp(np,b);tl.lerp(nl,b)}}
+  mx=ease(mx,still?0:G.mx,.04);my=ease(my,still?0:G.my,.04);
+  /* the three doors: walk up to each in turn to read the plate on it, then step back */
+  const OZ=G.oath||0,dzw=ci===5?sm(cl((OZ-.13)/.05))*(1-sm(cl((OZ-.9)/.04))):0;
+  if(dzw>0){
+    const df=[dSeg[1][0],dSeg[2][0]].reduce((a,bd)=>a+sm(cl((OZ-bd+.03)/.06)),0),fr=df-Math.floor(df),px=doorX[0]+(doorX[2]-doorX[0])*df/2,py=-1.5+PY;
+    const d=Math.max((PH/2)/((innerHeight>760?.68:.6)*TAN24),(PW/2)/(.94*TAN24*cam.aspect))+Math.sin(fr*Math.PI)*.6;
+    zp.set(px,py+.02,DZ-.06-d);zl.set(px,py-.1*d*TAN24,DZ);tp.lerp(zp,dzw);tl.lerp(zl,dzw);plateLight.position.set(px,py+.25,DZ-1.1);
+  }
+  plateLight.intensity=ease(plateLight.intensity,dzw*3.5,.1);
+  const zmax=Math.max(zw,rzw,dzw);tp.x+=mx*.35*(1-zmax*.9);tp.y+=my*.2*(1-zmax*.9);
+  const k=still?1:(ci===PROC?.2:.055);
+  camPos.lerp(tp,k);camLook.lerp(tl,k);cam.position.copy(camPos);cam.lookAt(camLook);
+  /* the camera is the client's eyes in some shots: then only his head steps aside, his hands stay on the desk.
+     From the oath on he has stood up and the camera is him, so his body goes */
+  {const cd=cam.position.distanceTo(clientHead),U=client.userData;client.visible=ci<=4;
+   if(U.real)U.B.Head.scale.setScalar(cd<.42?.001:1);else client.visible=client.visible&&cd>.75}
+
+  /* lamp: sways, flickers, dims toward the end */
+  const sw=still?0:Math.sin(t*.55)*.045+Math.sin(t*1.3)*.012;lamp.rotation.z=sw;lamp.rotation.x=sw*.6;
+  const flick=still?1:(Math.random()<.012?.55:1);
+  const endDim=ci>=11?.25:ci===10?.75:1;
+  lampA=ease(lampA,flick*endDim,.3);
+  spot.intensity=30*lampA;beamMat.uniforms.uA.value=lampA;dustMat.uniforms.uA.value=lampA;bulbMat.color.copy(BONE).multiplyScalar(4*lampA);
+  dustMat.uniforms.uT.value=still?0:t;
+  eyeMat.opacity=ease(eyeMat.opacity,ci>=11?1:ci===10?.25:0,.04);
+
+  /* cards slide across, and flip when the visitor flips theirs */
+  const slide=ci===1?sm(cl(ct/.35)):ci>1?1:0;
+  cards.forEach((c,i)=>{c.position.z=ease(c.position.z,-.95+slide*1.45,.08);c.userData.f=ease(c.userData.f,G.flip[i],.09);c.rotation.z=c.userData.f*Math.PI*(i?-1:1);c.position.y=.006+Math.sin(c.userData.f*Math.PI)*.35;
+    const foc=zs<.5?0:1,on=i===foc;c.userData.m.forEach((m,j)=>{/* the light front face needs less lift than the dark back, or the lamp washes its text out */
+      m.color.setScalar(1-zw*(on?(j?.3:.55):.68));m.emissiveIntensity=on?zw*(j?.26:0):0})});
+  dustMat.uniforms.uA.value=lampA*(1-zw*.75);
+  /* Genma's hands push the two cards across the desk, then pull back */
+  const deal=ci===1?sm(cl(ct/.06))*(1-sm(cl((ct-.34)/.1))):0;
+  /* once Genma is in the room, his own arms do the pushing */
+  const GU=genma.userData;
+  if(GU.real&&ci<=3){const c1=cards[1].position,c0=cards[0].position;
+    /* in the pill shot both men rest their hands in their laps, so no arm reaches in from outside the frame */
+    const lap=ci===2?sm(cl(ct/.08))*(1-sm(cl((ct-.9)/.1))):0;
+    const tL=GU.P(.3,.24,.92).lerp(V(c1.x-.03,.05,c1.z-.56),deal).lerp(GU.P(.2,-.04,.42),lap),tR=GU.P(-.3,.24,.92).lerp(V(c0.x+.03,.05,c0.z-.56),deal).lerp(GU.P(-.2,-.04,.42),lap);
+    armsTo(GU.B,GU.D,GU.P,[tL,tR],GU.rest);
+    const CU=client.userData;if(CU.real&&CU.lap!==lap){CU.lap=lap;
+      armsTo(CU.B,CU.D,CU.P,[CU.P(.92,.3,1.05).lerp(CU.P(.2,-.04,.42),lap),CU.P(-.92,.3,1.05).lerp(CU.P(-.2,-.04,.42),lap)],CU.rest)}}
+  dealHands.forEach((h,i)=>{h.visible=!GU.real&&deal>.01&&zw<.5;if(!h.visible)return;const c=cards[i].position;
+    h.position.set(c.x+(i?.06:-.06),.045,c.z-.52-(1-deal)*.9);h.lookAt(c.x,.045,c.z+2);poseHand(h,.12)});
+
+  /* hands grab for the bottle, it shakes, tips, and the pills spill */
+  const T=still?0:t,grab=ci===2?ct:ci>2?1:0;
+  const fight=sm(cl((grab-.25)/.15))*(1-sm(cl((grab-.5)/.08)));
+  const spill=ci===2?sm(cl((ct-.5)/.2)):ci>2?1:0;
+  bottle.rotation.z=ease(bottle.rotation.z,spill*Math.PI/2*.98+Math.sin(T*7.3)*.09*fight,.12);
+  bottle.rotation.x=ease(bottle.rotation.x,Math.sin(T*9.1+1)*.08*fight,.12);
+  bottle.position.set(1.95+Math.sin(T*5.7)*.035*fight,spill*.15,-.45+Math.cos(T*6.4)*.03*fight);
+  fightHands.forEach(h=>{const u=h.userData,i=u.i;
+    const reach=ci===2?sm(cl((ct-.08-i*.045)/.14))*(1-sm(cl((ct-.54-i*.02)/.14))):0;
+    h.visible=reach>.01;if(!h.visible)return;
+    hc.set(bottle.position.x,.47,bottle.position.z);hv.copy(u.dir);
+    const tug=fight*(Math.sin(T*6+i*1.9)*.025+Math.sin(T*13.7+i)*.01);
+    hw.copy(hc).addScaledVector(hv,.2+tug);hw.y=.66;h.position.lerpVectors(u.home,hw,reach);h.lookAt(hc.x-hv.x*.06,.42,hc.z-hv.z*.06);
+    poseHand(h,sm(cl((reach-.8)/.2))*(1-sm(cl((ct-.5)/.06)))*.55)});
+  /* pills: the ones a hand took are gone until you scroll back up */
+  if(ci<2)pills.forEach(p=>{p.userData.gone=p.userData.held=false});
+  pills.forEach(p=>{if(p.userData.held)return;if(p.userData.gone){p.visible=false;return}
+    const s=cl((spill-p.userData.del)/(1-p.userData.del));p.visible=s>0;
+    p.position.set(1.95+(p.userData.to.x-1.95)*s,.2*(1-s)+.022*s+Math.sin(s*Math.PI)*.12,-.45+(p.userData.to.z+.45)*s);p.rotation.set(Math.PI/2,p.userData.rz*s,0)});
+  /* hands sneak into frame to steal a pill */
+  const sneaky=ci===2&&ct>.66&&!still;
+  sneakHands.forEach(h=>{const S=h.userData.s;
+    if(!S.on){h.visible=false;
+      if(!sneaky||Math.random()>dt*.45)return;
+      const free=pills.filter(p=>p.visible&&!p.userData.gone&&!p.userData.held&&!sneakHands.some(o=>o.userData.s.pill===p));
+      if(pills.filter(p=>p.userData.gone).length>=11||!free.length)return;
+      const p=free[Math.floor(Math.random()*free.length)];const a=-2.55+Math.random()*2.5;
+      Object.assign(S,{on:true,t0:t,P:2.3+Math.random()*1.3,pill:p,took:false});S.home.set(p.position.x+Math.cos(a)*2.5,.75,p.position.z+Math.sin(a)*2.5);
+    }
+    const p=S.pill,u=(t-S.t0)/S.P;
+    if(u>=1||(!sneaky&&!S.took)){if(S.took){p.userData.held=false;p.userData.gone=true}S.on=false;S.pill=null;h.visible=false;return}
+    const reach=u<.4?sm(u/.4):u<.5?1:u<.8?1-sm((u-.5)/.3):0;
+    hv.subVectors(S.home,p.position).setY(0).normalize();
+    if(!S.took){S.tc.copy(p.position);S.tw.copy(p.position).addScaledVector(hv,.16).setY(.075)}
+    h.position.lerpVectors(S.home,S.tw,reach);h.lookAt(S.tc.x,0,S.tc.z);h.visible=reach>.01;
+    poseHand(h,u<.38?0:sm(cl((u-.38)/.1))*.95);
+    if(!S.took&&u>.45){S.took=true;p.userData.held=true}
+    if(S.took){pinch(h,p.position);p.visible=reach>.05}
+  });
+
+  /* doors */
+  const setDoor=(d,aim)=>{const u=d.userData;u.open=ease(u.open,aim,.06);u.hinge.rotation.y=-u.open*1.35;u.lightM.opacity=.4+u.open*.6;u.pl.intensity=u.open*6};
+  const RI=ci===3?G.rich||0:0;setDoor(backDoor,ci===3?sm(cl(RI/.25)):ci>3&&ci<6?.2:0);
+  /* the man in the back: grins, scoops up both sacks, and slithers out the back door */
+  const grabC=ci===3?sm(cl((RI-.12)/.25)):ci>3?1:0,steal=ci===3?sm(cl((RI-.38)/.55)):ci>3?1:0,wig=Math.sin(steal*Math.PI*3);
+  thief.position.set(3.1+steal*1.3+wig*.18,-.95-.22*Math.sin(grabC*Math.PI),-4.2-steal*.9);
+  thief.rotation.set(0,-.45*steal,wig*.12);thief.visible=ci===3&&RI>.002&&steal<.98;
+  grinM.opacity=still?1:.75+.25*Math.sin(t*3.1);
+  thief.updateMatrixWorld();
+  bags.forEach(b=>{bagW.copy(b.userData.hold);thief.localToWorld(bagW);b.position.lerpVectors(b.userData.home,bagW,sm(cl((grabC-.45)/.55)));b.visible=ci<3||(ci===3&&(RI<=.002||thief.visible))});
+  doors.forEach((d,i)=>{let a=0;if(ci===4&&i===2)a=sm(cl(ct/.35));if(ci===5){const O=G.oath||0,[sa,se]=dSeg[i],sp=(O-sa)/(se-sa);a=O>=dSeg[2][1]?(i===2?1:.45):sp>=1?.45:sp>0?.45*sm(cl((sp-.8)/.2)):0}if(ci===6&&i===1)a=1;setDoor(d,a);
+    const rise=ci===4?(i===2?sm(cl(ct/.18)):0):ci===5?sm(cl(((G.oath||0)-.06)/.08)):ci>5?1:0;
+    d.userData.rise=still?rise:ease(d.userData.rise,rise,.07);d.position.y=-1.5-(1-d.userData.rise)*2.9;
+    if(ci===4&&i===2)d.userData.lightM.opacity*=1-sm(cl((ct-.12)/.2))});
+  /* the weapon room: each rack lights up when you hover its menu */
+  armory.visible=ci===4;armLight.intensity=armory.visible?7*sm(cl((ct-.1)/.3)):0;
+  let rk=-1;racks3.forEach((g,i)=>{const on=ci===4&&G.rack===i?1:0;const u=g.userData;u.on=ease(u.on,on,.12);
+    const show=ci===4&&G.rack===i&&(G.rshow?.[i]||G.rhov)?1:0;u.rv=still?show:ease(u.rv,show,.12);u.mm.opacity=u.rv;
+    u.bm.emissiveIntensity=u.on*.05;u.lm.color.setScalar(.56+u.on*.6);if(on)rk=i});
+  rackLight.intensity=ease(rackLight.intensity,rk>=0?9:0,.12);if(rk>=0)rackLight.position.x=(rk-1.5)*1.15;
+  /* the shot: the rifle comes up as the client faces the doors, kicks, and the bullet leaves */
+  if(G.shot&&!shotSeen){shotSeen=1;flashT=t}if(!G.shot)shotSeen=0;
+  const raise=ci===PROC-1?sm(cl(((G.oath||0)-.94)/.05)):ci===PROC?1-sm(cl((ct-.16)/.1)):0,fl=t-flashT<.6?Math.exp(-(t-flashT)*12):0,rec=t-flashT<.6?Math.exp(-(t-flashT)*7):0;
+  rifle.visible=raise>.01;rifle.position.set(.3,-.28-(1-raise)*.5+rec*.03,-.75+rec*.09);rifle.rotation.x=rec*.14;
+  flash.material.opacity=fl;flash.scale.setScalar(.25+fl*.4);flashLight.intensity=fl*14;
+
+  /* bullet */
+  const fly=ci===PROC&&G.shot>0;
+  bullet.visible=fly;
+  if(ci===PROC){bullet.position.lerp(bp,.25);}else bullet.position.set(0,.2,Z0);
+  trail.material.uniforms.uA.value=ease(trail.material.uniforms.uA.value,fly?1:0,.1);
+  bulletLight.intensity=fly?4:0;
+  streakMat.opacity=ease(streakMat.opacity,ci===PROC?.5:ci===7?.2:0,.05);
+  rings.forEach((r,i)=>{const on=ci===PROC&&G.step===i;r.material.opacity=ease(r.material.opacity,on?1:ci>=PROC-1&&ci<=7?.3:.08,.08);r.scale.setScalar(ease(r.scale.x,on?1.08:1,.1));r.rotation.z+=still?0:.002*(i%2?1:-1)});
+
+  /* the week you're reading lights up its scene */
+  weeks.forEach(g=>{const u=g.userData,on=ci===PROC&&G.step===u.i?1:0;g.visible=ci===PROC||ci===7;u.on=ease(u.on,on,.06);
+    if(!g.visible)return;g.position.x=cam.aspect>1.1?-2.4:-.9;
+    u.L.intensity=u.on*(u.i===1?6*(still?1:.8+.2*Math.sin(t*17)+.1*Math.sin(t*31)):5);
+    if(u.glow)u.glow.material.color.copy(BONE).multiplyScalar(.4+u.on*2.6);
+    if(u.flames)u.flames.forEach((f,k)=>{const fk=still?1:.75+.25*Math.sin(t*(9+k*2.3)+k);f.scale.set(1,(.3+u.on*.9)*fk,1);f.material.opacity=.25+u.on*.65});
+    if(u.hammer){const ph=still?.5:(t*1.6)%1,hit=ph<.18?ph/.18:1-sm(cl((ph-.18)/.82));u.hammer.rotation.z=(1-hit)*1.1*u.on;
+      if(u.sparks)u.sparks.forEach(sp=>{const a=ph<.18?0:(ph-.18)/.6;sp.m.position.set(-.03,.5,0).addScaledVector(sp.v,a*.35);sp.m.position.y-=a*a*.4;sp.m.material.opacity=u.on*(a>0&&a<1?1-a:0)})}
+    if(u.wheel){u.wheel.rotation.x+=still?0:dt*8*u.on;
+      u.sparks.forEach((sp,k)=>{const a=still?0:((t*1.4+k/10)%1);sp.m.position.copy(u.sparkO).addScaledVector(sp.v,a*.45);sp.m.position.y-=a*a*.3;sp.m.material.opacity=u.on*(1-a)})}});
+
+  scene.fog.density=ease(scene.fog.density,ci===8?.012:ci===7?.03:.06,.04);
+  G.glitch=still?0:G.glitch*.9;film.uniforms.uAmt.value=G.glitch;film.uniforms.uT.value=t;
+  comp.render();requestAnimationFrame(tickF);
+}
+requestAnimationFrame(tickF);
+}
+}
+</script>
+</body>
+</html>
