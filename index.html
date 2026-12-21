@@ -143,7 +143,7 @@ section{position:relative;padding:clamp(96px,16vh,180px) 0}
 .back .dx span{font:500 19px/1.4 var(--font-voice);color:var(--bone)}
 @media(max-width:820px){.cards{grid-template-columns:1fr}.flip{min-height:430px}}
 /* origin: the copy holds still while the hands fight over the pill bottle */
-#origin{min-height:210vh}
+#origin{min-height:250vh}
 #origin .two{position:sticky;top:clamp(90px,22vh,240px)}
 /* the camera zooms in on each question card */
 .qz{position:relative;height:340vh;margin-top:clamp(40px,8vh,90px)}
@@ -173,6 +173,10 @@ html.nogl .qz .cards{display:grid;margin-top:34px}
 .leak .body{max-width:48ch;margin-top:clamp(140px,30vh,300px)}
 .leak .body p{font-size:17px;color:var(--stone-200)}
 .leak .body .h2{margin-top:30px;max-width:20ch}
+/* the leak: the copy holds still while the man at the back door takes his sack */
+#leak{min-height:300vh;display:flex;flex-direction:column}
+#leak>.wrap{flex:1}
+.leak .body{position:sticky;top:clamp(90px,16vh,180px)}
 
 /* inventory */
 .inv-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:end}
@@ -792,7 +796,8 @@ function frame(){
   nav.classList.toggle('solid',scrollY>40);
   /* question cards: which one the camera is on, and the flip that comes with scrolling */
   /* the man at the back door waits for the line about who gets rich */
-  {const r=richH.getBoundingClientRect();G.rich=clamp((innerHeight*.85-r.top)/(innerHeight*.4))}
+  /* the man at the back door plays out over most of the leak section */
+  {const r=richH.closest('section').getBoundingClientRect();G.rich=clamp(((innerHeight*.5-r.top)/r.height-.1)/.62)}
   const q=qz.getBoundingClientRect();G.qz=clamp(-q.top/Math.max(1,q.height-innerHeight));
   const qc=G.qz<qSeg[0][0]||G.qz>=qSeg[1][1]?-1:G.qz<qSeg[0][1]?0:1;
   if(qc!==G.qc){G.qc=qc;qUpd();if(qc>=0)tick(520+qc*120)}
@@ -920,11 +925,12 @@ function person(g,file,code,o){
   binL(file).then(buf=>fbxL.parse(buf,MD)).then(f=>{
     f.traverse(m=>{if(!m.isMesh)return;const pick=x=>/_head$/.test(x.name)?Hm:/_opacity$/.test(x.name)?Om:Bm;
       m.material=Array.isArray(m.material)?m.material.map(pick):pick(m.material);m.castShadow=m.receiveShadow=true;m.frustumCulled=false});
-    const B={};f.traverse(b=>{if(b.isBone)B[b.name.replace('Bip01_','')]=b});
+    const B={};f.traverse(b=>{if(b.isBone)B[b.name.replace('Bip01_','')]=b});Object.defineProperty(B,'root',{value:f});
     f.scale.setScalar(.02);g.add(f);g.updateMatrixWorld(true);
     /* sit the pelvis where the pose asks for it (g's own units) */
     const pv=g.worldToLocal(wp(B.Pelvis,new THREE.Vector3()));f.position.add(new THREE.Vector3().fromArray(o.pelvis).sub(pv).divideScalar(1));
     g.updateMatrixWorld(true);
+    g.userData.bind=[];f.traverse(b=>{if(b.isBone){b.userData.bq=b.quaternion.clone();g.userData.bind.push([b,b.userData.bq])}});
     const D=(x,y,z)=>new THREE.Vector3(x,y,z).transformDirection(g.matrixWorld),P=(x,y,z)=>g.localToWorld(new THREE.Vector3(x,y,z));
     o.pose(B,D,P);
     g.userData.prim.forEach(m=>m.visible=false);
@@ -944,24 +950,76 @@ function seated(lean,wr,nod=0){return(B,D,P)=>{
   [['L_',1],['R_',-1]].forEach(([s,sx])=>{aimB(B[s+'Thigh'],B[s+'Calf'],D(sx*.16,-.05,1));aimB(B[s+'Calf'],B[s+'Foot'],D(sx*.05,-1,.14));aimB(B[s+'Foot'],B[s+'Toe0'],D(sx*.2,-.5,1))});
   armsTo(B,D,P,wr);
 }}
-function armsTo(B,D,P,wr,rest){
+function armsTo(B,D,P,wr,rest,down=0){
   [['L_',1,0],['R_',-1,1]].forEach(([s,sx,i])=>{
     const ua=B[s+'UpperArm'],fa=B[s+'Forearm'],ha=B[s+'Hand'];
     if(rest){ua.quaternion.copy(rest[i][0]);fa.quaternion.copy(rest[i][1]);ha.quaternion.copy(rest[i][2]);ua.updateMatrixWorld(true)}
-    const w=wr[i];ikB(ua,fa,ha,w.isVector3?w:P(...w),D(sx*.55,-1,-.35));
-    /* palm down: index finger toward the middle of the table */
-    rollB(fa,fa,ha,B[s+'Finger4'],B[s+'Finger1'],D(-sx,0,0));
-    aimB(ha,B[s+'Finger2'],D(-sx*.2,-.12,1));
-    rollB(ha,ha,B[s+'Finger2'],B[s+'Finger4'],B[s+'Finger1'],D(-sx,-.1,0));
+    const w=wr[i],T=(w.isVector3?_at.copy(w):_at.copy(P(...w)));
+    /* how much the hand is on the table, from where it's aimed before any lift: measuring it after would feed back into the lift */
+    const on=tableIn(_ap.copy(T).setZ(T.z-Math.sign(T.z)*.3))*(1-sm(cl((-.02-T.y)/.08)));/* measured at the fingers, a hand's length in from the wrist */
+    const reach=()=>{ikB(ua,fa,ha,T,D(sx*.55,-1,-.35));
+      /* palm down: index finger toward the middle of the table */
+      rollB(fa,fa,ha,B[s+'Finger4'],B[s+'Finger1'],D(-sx,0,0));
+      aimB(ha,B[s+'Finger2'],D(-sx*.2,-.04-down*1.6,1));/* down: fingers tipped toward the floor */
+      rollB(ha,ha,B[s+'Finger2'],B[s+'Finger4'],B[s+'Finger1'],D(-sx,-.1,0));
+      restFingers(B,s,on)};
+    reach();
+    /* the palm rests on the wood: lift the wrist by however far the skin of the hand still sinks below the top */
+    if(on>0)for(let k=0;k<4;k++){const lo=handLow(B,s)*on;if(lo>=-.002)break;T.y+=-lo+.004;reach()}
   });
 }
-/* the man in the back: crouched low, knees bent, a sack in each hand */
-function crouched(B,D,P){
-  aimB(B.Spine,B.Spine1,D(0,1,.55));aimB(B.Spine1,B.Spine2,D(0,1,.8));aimB(B.Spine2,B.Neck,D(0,1,.7));
-  aimB(B.Neck,B.Head,D(0,1,.05));aimB(B.Head,B.MMiddleEyebrow,D(0,1.1,1));
-  [['L_',1],['R_',-1]].forEach(([s,sx])=>{ikB(B[s+'Thigh'],B[s+'Calf'],B[s+'Foot'],P(sx*.3,-.34,.18),D(sx*.25,0,1));aimB(B[s+'Foot'],B[s+'Toe0'],D(sx*.25,-.35,1))});
-  [['L_',1],['R_',-1]].forEach(([s,sx])=>{ikB(B[s+'UpperArm'],B[s+'Forearm'],B[s+'Hand'],P(sx*.62,-.05,.35),D(sx*.6,.2,-1));
-    aimB(B[s+'Hand'],B[s+'Finger2'],D(sx*.15,-1,.25))});
+const _at=new THREE.Vector3(),_ap=new THREE.Vector3(),_hv=new THREE.Vector3();
+/* the lowest point of the skin of one hand and forearm (palm, thumb, fingers, sleeve) over the table top, from a sample of its vertices */
+function handLow(B,s){
+  wp(B[s+'Hand'],_hv);if(_hv.y>.4)return Infinity;/* held up high */
+  const H=B.hv||(Object.defineProperty(B,'hv',{value:{}}),B.hv);
+  if(!H[s]){H[s]=[];B.root.traverse(m=>{if(!m.isSkinnedMesh)return;const bs=m.skeleton.bones,si=m.geometry.attributes.skinIndex,sw=m.geometry.attributes.skinWeight,re=new RegExp('_'+s+'(Hand|Finger|Forearm)');
+    for(let v=0;v<si.count;v+=2){let best=0,bw=-1;for(let c=0;c<4;c++){const ww=sw.getComponent(v,c);if(ww>bw){bw=ww;best=si.getComponent(v,c)}}
+      if(re.test(bs[best].name))H[s].push(m,v)}})}
+  let lo=Infinity;const L=H[s];for(let j=0;j<L.length;j+=2){L[j].getVertexPosition(L[j+1],_hv);_hv.applyMatrix4(L[j].matrixWorld);if(_hv.y<0){/* skin deep in the slab, or under it, is passing below the top, not resting on it: it counts less the deeper it is */const y=_hv.y*tableIn(_hv)*(1-sm(cl((-_hv.y-.04)/.1)));if(y<lo)lo=y}else if(_hv.y<lo)lo=_hv.y}
+  return lo;
+}
+/* fingertips rest on the table top instead of sinking into it: each finger bends at the knuckle,
+   down onto the wood or up out of it, until its lowest point just touches (TOP: the top plus a finger's thickness) */
+const TOP=.02,_fa=new THREE.Vector3(),_fb=new THREE.Vector3(),_fc=new THREE.Vector3(),_fx=new THREE.Vector3(),UPV=new THREE.Vector3(0,1,0);
+/* each finger starts from its bind pose every time, so the knuckle bend is worked out afresh each frame and never piles up.
+   A finger clear of the wood keeps its relaxed pose; one that would sink in bends up just enough to rest on the surface.
+   Both are nothing at the moment of contact, so a moving hand never makes a finger snap. 'on' fades it all out
+   as the hand leaves the table top, over its edge or down into a lap (tableIn: 1 well inside the top, 0 off it) */
+const tableIn=v=>sm(cl(Math.min(2.6-Math.abs(v.x),1.3-Math.abs(v.z))/.12));
+function restFingers(B,s,on){
+  for(let f=0;f<5;f++)['','1','2'].forEach(j=>{const b=B[s+'Finger'+f+j];if(b&&b.userData.bq)b.quaternion.copy(b.userData.bq)});
+  B[s+'Hand'].updateMatrixWorld(true);
+  if(!(on>0))return;
+  for(let f=0;f<5;f++){const b0=B[s+'Finger'+f],b1=B[s+'Finger'+f+'1'],b2=B[s+'Finger'+f+'2'];if(!b0||!b1||!b2)continue;
+    const q0=b0.quaternion.clone();wp(b0,_fa);wp(b2,_fb);_fx.crossVectors(_fb.sub(_fa),UPV).normalize();
+    const low=th=>{b0.quaternion.copy(q0);_q.setFromAxisAngle(_fx,th);spinB(b0);wp(b1,_fa);wp(b2,_fb);
+      _fc.subVectors(_fb,_fa).multiplyScalar(.9).add(_fb);return Math.min(_fa.y,_fb.y,_fc.y)-TOP};
+    const g0=low(0);if(g0>=0)continue;
+    /* sinking: bend it whichever way lifts it (a thumb lies sideways, so that isn't always the same way), just onto the wood,
+       within a knuckle's range; if even the full bend can't clear it, the full bend, and the wrist lift does the rest */
+    const sg=low(-.05)>=g0?-1:1;let lo=0,hi=.5;
+    if(low(sg*hi)<0)lo=hi;else for(let i=0;i<14;i++){const m=(lo+hi)/2;if(low(sg*m)<0)lo=m;else hi=m}
+    low(sg*lo*on)}
+}
+/* the man at the back door, posed every frame from his bind pose: feet planted on the floor in turn as he creeps,
+   knees and back bending to reach the sacks, arms swinging or carrying (s: see thiefTick) */
+const FLOOR=-1.5,_tf=new THREE.Vector3(),_th=new THREE.Vector3();
+function thiefPose(g,s){
+  const U=g.userData,B=U.B,D=U.D;if(!B)return;
+  U.bind.forEach(([b,q])=>b.quaternion.copy(q));g.updateMatrixWorld(true);
+  const l=s.lean;
+  aimB(B.Spine,B.Spine1,D(0,1,l*.55));aimB(B.Spine1,B.Spine2,D(0,1,l));aimB(B.Spine2,B.Neck,D(0,1,l*1.1));
+  aimB(B.Neck,B.Head,D(0,1,l*.25));aimB(B.Head,B.MMiddleEyebrow,D(0,s.look,12));
+  [['L_',1,0],['R_',-1,Math.PI]].forEach(([k,sx,off],i)=>{
+    const p=s.phase+off,lift=s.step?Math.max(0,Math.cos(p))*.14:0;
+    g.localToWorld(_tf.set(sx*s.wide,0,s.step*Math.sin(p)+s.fz));_tf.y=FLOOR+.2+lift;
+    ikB(B[k+'Thigh'],B[k+'Calf'],B[k+'Foot'],_tf,D(sx*.12,0,1));aimB(B[k+'Foot'],B[k+'Toe0'],D(sx*.12,-.08,1));
+    if(s.hands)_th.copy(s.hands[i]);else g.localToWorld(_th.set(sx*s.armX,s.armY,s.armZ-s.step*.8*Math.sin(p)));
+    ikB(B[k+'UpperArm'],B[k+'Forearm'],B[k+'Hand'],_th,s.pole&&s.pole[i]?s.pole[i]:D(sx*.7,-.1,-1));
+    aimB(B[k+'Hand'],B[k+'Finger2'],s.hdir&&s.hdir[i]?s.hdir[i]:D(sx*.08,-1,s.hands?.3:.12));
+  });
+  g.updateMatrixWorld(true);
 }
 person(genma,'business_male_01.fbx','m005',{op:1,pelvis:[0,-.21,-.1],hf:[0,-.05,-.22],pose:seated(.22,[[.3,.19,.92],[-.3,.19,.92]],1)});
 person(client,'business_male_02.fbx','m008',{op:1,pelvis:[0,-.17,-.12],pose:seated(.42,[[.92,.3,1.05],[-.92,.3,1.05]]),done:g=>{
@@ -1049,27 +1107,36 @@ const cards=['01','02'].map((n,i)=>{
   f.receiveShadow=b.receiveShadow=true;g.add(f,b);g.position.set(i?.5:-.5,.006,-.95);g.rotation.y=i?-.08:.1;scene.add(g);
   g.userData={x:i?.5:-.5,f:0,m:[fm,bm]};return g;
 });
-const zp=new THREE.Vector3(),zl=new THREE.Vector3();
+const grabM=new THREE.Matrix4(),shq=new THREE.Quaternion(),ONE=new THREE.Vector3(1,1,1),fm4=new THREE.Matrix4(),fq=new THREE.Quaternion(),fx=new THREE.Vector3(),zp=new THREE.Vector3(),zl=new THREE.Vector3(),bq1=new THREE.Quaternion(),bq2=new THREE.Quaternion(),bq3=new THREE.Quaternion(),be=new THREE.Euler(),bv=new THREE.Vector3(),bw=new THREE.Vector3();
 
-/* pill bottle, broken reading glasses, pills */
-const bottle=new THREE.Group();bottle.position.set(1.95,0,-.45);scene.add(bottle);
-const btl=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.42,24),new THREE.MeshPhysicalMaterial({color:0x3a2f22,roughness:.2,transparent:true,opacity:.75,clearcoat:1}));btl.position.y=.21;btl.castShadow=true;
-const cap=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.1,24),new THREE.MeshStandardMaterial({color:0xD8D3C9,roughness:.5}));cap.position.y=.47;cap.castShadow=true;
-bottle.add(btl,cap);
+/* pill bottle, broken reading glasses, pills. Life size: the camera comes in close instead */
+const BR=.048,BH=.14,CR=.053,CH=.036,PB=new THREE.Vector3(1.95,0,-.45);
+/* it falls to the right of the shot (FD), the cap rolls off away from the camera (AW) */
+const FD=new THREE.Vector3(1,0,-1).normalize(),AW=new THREE.Vector3(-1,0,-1).normalize(),CD=new THREE.Vector3(1,0,1).normalize(),PIV=PB.clone().addScaledVector(FD,BR);
+const bottle=new THREE.Group();bottle.position.copy(PB);scene.add(bottle);
+const btl=new THREE.Mesh(new THREE.CylinderGeometry(BR,BR*.97,BH,32),new THREE.MeshPhysicalMaterial({color:0x6b3f14,roughness:.15,transparent:true,opacity:.82,clearcoat:1}));btl.position.y=BH/2;btl.castShadow=true;
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(BR*.8,BR*.8,.016,28,1,true),new THREE.MeshPhysicalMaterial({color:0x6b3f14,roughness:.15,transparent:true,opacity:.9,side:THREE.DoubleSide}));neck.position.y=BH+.008;
+const mouth=new THREE.Mesh(new THREE.CircleGeometry(BR*.76,28),new THREE.MeshBasicMaterial({color:0x050403}));mouth.rotation.x=-Math.PI/2;mouth.position.y=BH+.012;
+bottle.add(btl,neck,mouth);
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(CR,CR,CH,32),new THREE.MeshStandardMaterial({color:0xD8D3C9,roughness:.5}));cap.castShadow=true;scene.add(cap);
+const capOn=new THREE.Vector3(0,BH+CH/2-.002,0);
 const glasses=new THREE.Group();glasses.position.set(1.45,.012,-.1);glasses.rotation.y=.5;scene.add(glasses);
 const gm=new THREE.MeshStandardMaterial({color:0x2e2b28,metalness:.6,roughness:.3});
 const lens=new THREE.Mesh(new THREE.TorusGeometry(.1,.008,8,32),gm);lens.rotation.x=-Math.PI/2;glasses.add(lens);
 const arm=new THREE.Mesh(new THREE.BoxGeometry(.32,.008,.008),gm);arm.position.set(-.24,0,-.06);arm.rotation.y=.2;glasses.add(arm);
-const pills=[],pillGeo=new THREE.CapsuleGeometry(.022,.05,4,8),pillMat=new THREE.MeshStandardMaterial({color:0xE7E2D9,roughness:.4});
-for(let i=0;i<16;i++){const m=new THREE.Mesh(pillGeo,pillMat);m.castShadow=true;const a=Math.random()*1.6-.2+Math.PI,d=.2+Math.random()*.6;
-  m.userData={to:new THREE.Vector3(1.95+Math.cos(a)*d,.022,-.45+Math.sin(a)*d*.8),rz:Math.random()*3,del:Math.random()*.35};m.position.set(1.95,.2,-.45);m.visible=false;scene.add(m);pills.push(m)}
+/* the pills land in a fan in front of the open mouth, spread toward the camera */
+const PR=.0068,pills=[],pillGeo=new THREE.CapsuleGeometry(PR,.017,4,10),pillMat=new THREE.MeshStandardMaterial({color:0xE7E2D9,roughness:.4});
+const MOUTH=PIV.clone().addScaledVector(FD,BH+.004).setY(0);
+for(let i=0;i<22;i++){const m=new THREE.Mesh(pillGeo,pillMat);m.castShadow=true;const a=-.4+Math.random()*1.35,d=.025+Math.pow(Math.random(),.8)*.24;
+  const to=MOUTH.clone().addScaledVector(FD,Math.cos(a)*d).addScaledVector(CD,Math.sin(a)*d).setY(PR);
+  m.userData={to,yaw:Math.random()*6.283,tx:(Math.random()-.5)*9,del:i/22*.6+Math.random()*.15};m.visible=false;scene.add(m);pills.push(m)}
 
 /* a label on the bottle: sleeping pills */
 {const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle='#E2DCD1';x.fillRect(0,0,512,128);
  x.fillStyle='#111';x.font='700 34px Helvetica Neue,Helvetica,Arial';if('letterSpacing' in x)x.letterSpacing='5px';x.fillText('SLEEPING PILLS',40,62);
  x.font='500 22px Helvetica Neue,Helvetica,Arial';x.fillStyle='#5a544c';x.fillText('TAKE ONE AT BEDTIME',40,98);x.fillRect(0,8,512,3);x.fillRect(0,117,512,3);
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
- const lab=new THREE.Mesh(new THREE.CylinderGeometry(.153,.153,.17,32,1,true,-1.2,2.4),new THREE.MeshStandardMaterial({map:t,roughness:.6}));lab.position.y=.2;lab.rotation.y=.35;bottle.add(lab)}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+ const lab=new THREE.Mesh(new THREE.CylinderGeometry(BR+.0015,BR*.97+.0015,BH*.46,40,1,true,-1.2,2.4),new THREE.MeshStandardMaterial({map:t,roughness:.6}));lab.position.y=BH*.46;lab.rotation.y=Math.PI/4;bottle.add(lab)}
 
 /* hands: four fight over the bottle, then others sneak in for the pills. Real hand models (WebXR generic hand, MIT licence) in dark suit sleeves */
 const handSkin=new THREE.MeshStandardMaterial({color:0x4a443d,roughness:.62,metalness:.05}),
@@ -1077,9 +1144,9 @@ const handSkin=new THREE.MeshStandardMaterial({color:0x4a443d,roughness:.62,meta
   sleeveM=new THREE.MeshStandardMaterial({color:0x0b0a09,roughness:.8}),cuffM=new THREE.MeshStandardMaterial({color:0xCFC9BE,roughness:.6});
 const fingerGeo=new THREE.CapsuleGeometry(.014,.058,4,8),thumbGeo=new THREE.CapsuleGeometry(.016,.045,4,8),palmGeo=new THREE.BoxGeometry(.11,.036,.11),
   armGeo=new THREE.CylinderGeometry(.068,.078,2.6,16),cuffGeo=new THREE.CylinderGeometry(.062,.062,.07,18);
-const HANDS=[],handSrc={},HS=1.65,HZ=-.13;
-function makeHand(left=false){
-  const g=new THREE.Group(),fing=[];
+const HANDS=[],handSrc={},HS=1.65,HZ=-.13,PG=.78;
+function makeHand(left=false,sc=1){
+  const g=new THREE.Group(),fing=[];g.scale.setScalar(sc);
   const palm=new THREE.Mesh(palmGeo,handSkin);palm.position.z=.062;
   const arm=new THREE.Mesh(armGeo,sleeveM);arm.rotation.x=Math.PI/2;arm.position.z=-1.3;
   const cuff=new THREE.Mesh(cuffGeo,cuffM);cuff.rotation.x=Math.PI/2;cuff.position.z=-.012;
@@ -1098,30 +1165,55 @@ function realHand(h){
   w.rotation.set(-Math.PI/2,0,Math.PI,'ZYX');w.scale.setScalar(HS);w.position.z=HZ;w.add(m);h.add(w);
   m.traverse(o=>{if(o.isMesh){o.material=realSkin;o.castShadow=true;o.frustumCulled=false}});
   h.updateMatrixWorld(true);m.updateMatrixWorld(true);
-  const rq=m.getWorldQuaternion(new THREE.Quaternion()),bq=new THREE.Quaternion(),pn=new THREE.Vector3(0,0,1);
-  const bn=n=>m.getObjectByName(n),pos=(n,v)=>m.worldToLocal(bn(n).getWorldPosition(v));
-  const chain=(names,dir,k)=>names.map(n=>{const b=bn(n);if(!b)return null;b.getWorldQuaternion(bq);
-    const ax=new THREE.Vector3().crossVectors(dir,pn).normalize().applyQuaternion(rq).applyQuaternion(bq.clone().invert());
-    return {b,rest:b.quaternion.clone(),ax,k}}).filter(Boolean);
-  const F=[];['index','middle','ring','pinky'].forEach(f=>F.push(...chain([f+'-finger-phalanx-proximal',f+'-finger-phalanx-intermediate',f+'-finger-phalanx-distal'],new THREE.Vector3(0,-1,0),1)));
-  const t0=pos('thumb-metacarpal',new THREE.Vector3()),t1=pos('thumb-tip',new THREE.Vector3());
-  const T=chain(['thumb-phalanx-proximal','thumb-phalanx-distal'],t1.sub(t0).normalize(),1);
+  /* every joint hangs straight off the armature (no bone chain), so bending one knuckle leaves the rest of the finger behind
+     and folds the skin. Pose each finger as a chain instead: each joint carries the ones after it (in armature space) */
+  const bn=n=>m.getObjectByName(n),pn=new THREE.Vector3(0,0,1);
+  const chain=(names,w,toward)=>{const bs=names.map(bn);if(bs.some(b=>!b))return null;
+    const P=bs.map(b=>b.position.clone()),Q=bs.map(b=>b.quaternion.clone()),dir=P[P.length-1].clone().sub(P[0]).normalize();
+    return {bs,P,Q,w,J:[],ax:new THREE.Vector3().crossVectors(dir,toward||pn).normalize()}};
+  const F=['index','middle','ring','pinky'].map(f=>chain([f+'-finger-phalanx-proximal',f+'-finger-phalanx-intermediate',f+'-finger-phalanx-distal',f+'-finger-tip'],[.95,1.1,.7])).filter(Boolean);
+  /* the thumb swings across to meet the index fingertip, so at grip PG the two tips pinch a pill between them */
+  const tb=bn('thumb-metacarpal').position,ti=F.length?(bendChain(F[0],PG,.05),F[0].J[3].clone()):bn('index-finger-phalanx-intermediate').position.clone();
+  const T=[chain(['thumb-metacarpal','thumb-phalanx-proximal','thumb-phalanx-distal','thumb-tip'],[.9,.5,.05],ti.sub(tb).normalize())].filter(Boolean);
   u.real={F,T,tipA:bn('index-finger-tip'),tipB:bn('thumb-tip')};u.prim.forEach(p=>p.visible=false);
   u.cuff.position.z=HZ-.015;u.arm.position.z=HZ-1.33;u.grip=-1;
 }
 ['left','right'].forEach(s=>binL('hand-'+s+'.glb').then(b=>new GLTFLoader().parse(b,MD,g=>{handSrc[s]=g.scene;HANDS.forEach(realHand)},()=>{})).catch(()=>{}));
-const _hq=new THREE.Quaternion();
-function poseHand(h,grip){
-  const u=h.userData;if(Math.abs(u.grip-grip)<.002)return;u.grip=grip;
-  if(u.real){u.real.F.forEach((j,i)=>j.b.quaternion.copy(j.rest).multiply(_hq.setFromAxisAngle(j.ax,.08+grip*(i%3===2?1.05:1.25))));
-    u.real.T.forEach(j=>j.b.quaternion.copy(j.rest).multiply(_hq.setFromAxisAngle(j.ax,grip*.75)));return}
+const _hq=new THREE.Quaternion(),_hr=new THREE.Quaternion(),_hp=new THREE.Vector3(),_hd=new THREE.Vector3();
+function bendChain(c,g,base){_hr.identity();
+  c.bs.forEach((b,i)=>{
+    if(i===0)_hp.copy(c.P[0]);else _hp.add(_hd.subVectors(c.P[i],c.P[i-1]).applyQuaternion(_hr));
+    if(i<c.w.length)_hr.multiply(_hq.setFromAxisAngle(c.ax,base+g*c.w[i]));
+    b.position.copy(_hp);b.quaternion.copy(_hr).multiply(c.Q[i]);(c.J[i]||(c.J[i]=new THREE.Vector3())).copy(_hp)})}
+/* what fingers can't pass through: the table top, the bottle (and its neck) and the cap, padded by a finger's thickness.
+   SB and SC are the inverse matrices of the bottle and the cap, refreshed each frame */
+const FM=.008,SB=new THREE.Matrix4(),SC=new THREE.Matrix4(),_sv=new THREE.Vector3();
+function solid(v){
+  if(v.y<FM)return true;
+  _sv.copy(v).applyMatrix4(SB);let r=Math.hypot(_sv.x,_sv.z);if(_sv.y>-FM&&_sv.y<BH+.016+FM&&r<(_sv.y>BH?BR*.8:BR)+FM)return true;
+  _sv.copy(v).applyMatrix4(SC);r=Math.hypot(_sv.x,_sv.z);return Math.abs(_sv.y)<CH/2+FM&&r<CR+FM}
+function chainHits(c,M){for(let i=1;i<c.J.length;i++){
+  if(solid(_sv.copy(c.J[i]).applyMatrix4(M)))return true;if(solid(_sv.copy(c.J[i]).add(c.J[i-1]).multiplyScalar(.5).applyMatrix4(M)))return true}return false}
+/* with touch, each finger closes only until it meets something, so it rests on the surface instead of sinking in */
+function poseHand(h,grip,touch){
+  const u=h.userData;if(!touch&&Math.abs(u.grip-grip)<.002)return;u.grip=touch?-1:grip;
+  if(u.real){
+    if(!touch){u.real.F.forEach(c=>bendChain(c,grip,.05));u.real.T.forEach(c=>bendChain(c,grip,0));return}
+    h.updateMatrixWorld(true);const M=u.real.F[0].bs[0].parent.matrixWorld;
+    [u.real.F,u.real.T].forEach((L,k)=>L.forEach(c=>{const base=k?0:.05;bendChain(c,grip,base);if(!chainHits(c,M))return;
+      let lo=0,hi=grip;bendChain(c,lo,base);if(chainHits(c,M))return;
+      for(let j=0;j<7;j++){const m=(lo+hi)/2;bendChain(c,m,base);if(chainHits(c,M))hi=m;else lo=m}
+      bendChain(c,lo,base)}));
+    return}
   u.fing.forEach((k,i)=>k.rotation.x=-.12+grip*(1.45+i*.05));
   u.th.rotation.set(grip*.5,-.75+grip*.65,0);
 }
 /* where a pinched pill sits: between thumb and index fingertip */
 function pinch(h,v){const r=h.userData.real;if(!r){v.copy(tipLocal);return h.localToWorld(v)}h.updateMatrixWorld(true);r.tipA.getWorldPosition(v);r.tipB.getWorldPosition(_a);return v.add(_a).multiplyScalar(.5)}
-const fightHands=[-.2,-1.1,-2.05].map((a,i)=>{const h=makeHand(i===1);h.userData.dir=new THREE.Vector3(Math.cos(a),0,Math.sin(a));h.userData.home=new THREE.Vector3(1.95+Math.cos(a)*2.6,1.05,-.45+Math.sin(a)*2.6);h.userData.i=i;return h});
-const sneakHands=[0,1,2].map(i=>{const h=makeHand(i===1);h.userData.s={on:false,t0:0,P:3,pill:null,home:new THREE.Vector3(),tw:new THREE.Vector3(),tc:new THREE.Vector3(),took:false};return h});
+/* the pill hands are life size (HP), like the bottle */
+const HP=.64;
+const fightHands=[-.35,-1.25,-2.2].map((a,i)=>{const h=makeHand(i===1,HP);h.userData.dir=new THREE.Vector3(Math.cos(a),0,Math.sin(a));h.userData.home=PB.clone().addScaledVector(h.userData.dir,1.6).setY(.9);h.userData.i=i;return h});
+const sneakHands=[0,1,2].map(i=>{const h=makeHand(i===1,HP);h.userData.s={on:false,t0:0,P:3,pill:null,home:new THREE.Vector3(),tw:new THREE.Vector3(),tc:new THREE.Vector3(),took:false};return h});
 const dealHands=[0,1].map(i=>makeHand(i===0));
 const hv=new THREE.Vector3(),hw=new THREE.Vector3(),hc=new THREE.Vector3(),tipLocal=new THREE.Vector3(0,-.012,.17);
 
@@ -1129,37 +1221,69 @@ const hv=new THREE.Vector3(),hw=new THREE.Vector3(),hc=new THREE.Vector3(),tipLo
 function door(x,z,ry=0){
   const g=new THREE.Group();g.position.set(x,-1.5,z);g.rotation.y=ry;scene.add(g);
   const fm=new THREE.MeshStandardMaterial({color:0x1c1a18,roughness:.6,emissive:0x8f8a82,emissiveIntensity:.18});
-  [[-.62,1.2,.08,2.5],[.62,1.2,.08,2.5]].forEach(([px,py,w,h])=>{const p=new THREE.Mesh(new THREE.BoxGeometry(w,h,.18),fm);p.position.set(px,py,0);g.add(p)});
-  const lintel=new THREE.Mesh(new THREE.BoxGeometry(1.32,.1,.18),fm);lintel.position.set(0,2.45,0);g.add(lintel);
+  const parts=[[-.62,1.2,.08,2.5],[.62,1.2,.08,2.5]].map(([px,py,w,h])=>{const p=new THREE.Mesh(new THREE.BoxGeometry(w,h,.18),fm);p.position.set(px,py,0);g.add(p);return p});
+  const lintel=new THREE.Mesh(new THREE.BoxGeometry(1.32,.1,.18),fm);lintel.position.set(0,2.45,0);g.add(lintel);parts.push(lintel);
   const lightM=new THREE.MeshBasicMaterial({color:BONE.clone(),transparent:true,opacity:1});
   const light=new THREE.Mesh(new THREE.PlaneGeometry(1.24,2.46),lightM);light.position.set(0,1.2,-.06);g.add(light);
   const hinge=new THREE.Group();hinge.position.set(-.58,0,.02);g.add(hinge);
   const leaf=new THREE.Mesh(new THREE.BoxGeometry(1.16,2.38,.06),new THREE.MeshStandardMaterial({color:0x0f0e0d,roughness:.5,metalness:.2}));leaf.position.set(.58,1.2,0);leaf.castShadow=true;hinge.add(leaf);
   const knob=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),new THREE.MeshStandardMaterial({color:0x8f8a82,metalness:.9,roughness:.2}));knob.position.set(1.02,1.15,.05);hinge.add(knob);
   const pl=new THREE.PointLight(0xf2eee7,0,9,2);pl.position.set(0,1.3,.6);g.add(pl);
-  g.userData={hinge,lightM,pl,open:0,aim:0};return g;
+  /* dir: -1 swings into the room, 1 away from it */
+  g.userData={hinge,lightM,pl,open:0,aim:0,dir:-1,light,leaf,knob,parts};return g;
 }
-const backDoor=door(3.4,-4.8,-.35);
+const backDoor=door(3.4,-4.8,-.35);backDoor.scale.setScalar(1.65);
+/* the back door swings away from you, into a lit back room, so whoever opens it stays on the far side of it.
+   It sits in a wall, so the half of him beside the doorway stays out of sight; a knob on the far side too */
+{const u=backDoor.userData;u.dir=1;
+ u.light.position.set(0,1.5,-2.2);u.light.scale.set(3,1.26,1);
+ const wm=new THREE.MeshStandardMaterial({color:0x100f0e,roughness:.95});
+ [[-1.86,1.6,2.4,3.2],[1.86,1.6,2.4,3.2],[0,2.85,1.32,.7]].forEach(([x,y,w,h])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.1),wm);m.position.set(x,y,0);m.receiveShadow=true;backDoor.add(m);u.parts.push(m)});
+ u.knob.position.y=1.3;u.bk=u.knob.clone();u.bk.position.z=-.05;u.hinge.add(u.bk)}
+/* a point in front of the back door: x across it, z out of it (world units, ignoring its scale) */
+const DFw=new THREE.Vector3(Math.sin(-.35),0,Math.cos(-.35)),DRw=new THREE.Vector3(Math.cos(-.35),0,-Math.sin(-.35));
+const doorPt=(x,z,v)=>v.copy(backDoor.position).addScaledVector(DRw,x).addScaledVector(DFw,z);
 const thief=figure(1);thief.position.set(3.1,-.95,-4.2);scene.add(thief);
-person(thief,'business_male_04.fbx','m015',{tint:0x3a3530,pelvis:[0,.4,0],hf:[0,-.11,-.17],pose:crouched,done:g=>{const B=g.userData.B;g.updateMatrixWorld(true);
-  bags.forEach((b,i)=>{const hw=wp(B[i?'L_Hand':'R_Hand'],new THREE.Vector3());b.userData.hold.copy(g.worldToLocal(hw)).add(new THREE.Vector3(0,-.36,0))})}});
-/* his demonic smile: a lit grin and slit eyes, the only part of him you can see clearly */
-const grinM=new THREE.MeshBasicMaterial({color:RED.clone().multiplyScalar(2.4),transparent:true,opacity:1});
-{const h=thief.userData.head;
- const grin=new THREE.Mesh(new THREE.TorusGeometry(.13,.014,8,40,Math.PI*.92),grinM);grin.rotation.z=Math.PI+Math.PI*.04;grin.position.set(0,-.02,.245);grin.scale.set(1,.62,1);h.add(grin);
- [-1,1].forEach(sd=>{const e=new THREE.Mesh(new THREE.BoxGeometry(.075,.014,.01),grinM);e.position.set(sd*.085,.07,.255);e.rotation.z=sd*.32;h.add(e)});}
-/* two sacks of cash, stuffed so full the bills poke out */
+person(thief,'business_male_04.fbx','m015',{tint:0x2a2622,pelvis:[0,.4,0],pose:()=>{},done:g=>{
+  /* the face rides on his head bone from here on */
+  const B=g.userData.B,eye=g.userData.eyeW;face.position.copy(eye);g.getWorldQuaternion(face.quaternion);scene.add(face);B.Head.attach(face);g.userData.head.visible=false}});
+/* his face: slit eyes and a grin far too wide, glowing out of the dark, painted on a shell round his face (origin: between his eyes).
+   It draws over his head, so it fades out whenever he turns his face from the camera */
+const face=new THREE.Group(),grinM=new THREE.MeshBasicMaterial({transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,color:new THREE.Color(1,.45,.32).multiplyScalar(2.6)});
+{const c=document.createElement('canvas');c.width=1024;c.height=768;const x=c.getContext('2d');
+ /* slit eyes, slanting down toward the nose */
+ x.shadowColor='#ff3a26';x.shadowBlur=26;x.fillStyle='#fff3c8';
+ [[-1,328],[1,696]].forEach(([sd,cx])=>{x.save();x.translate(cx,232);x.rotate(sd*.32);x.beginPath();x.ellipse(0,0,74,11,0,0,6.283);x.fill();x.restore()});
+ /* the grin: a crescent from cheek to cheek with a row of sharp teeth */
+ const gy=600;x.beginPath();x.moveTo(176,gy-96);x.quadraticCurveTo(512,gy+150,848,gy-96);x.quadraticCurveTo(512,gy+40,176,gy-96);x.closePath();
+ x.fillStyle='#ffb48a';x.fill();
+ x.save();x.clip();x.shadowBlur=0;x.fillStyle='#000';
+ for(let i=0;i<15;i++){const tx=250+i*36.5,ty=gy-60+Math.pow((tx-512)/340,2)*-70+70;x.beginPath();x.moveTo(tx-15,ty-60);x.lineTo(tx+15,ty-60);x.lineTo(tx,ty-8);x.fill();x.beginPath();x.moveTo(tx+3,ty+70);x.lineTo(tx+33,ty+70);x.lineTo(tx+18,ty+22);x.fill()}
+ x.restore();
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;grinM.map=t;
+ const shell=new THREE.Mesh(new THREE.SphereGeometry(.098,40,30,Math.PI/2-.9,1.8,.95,1.45),grinM);shell.scale.setScalar(2);shell.position.set(0,-.04,-.148);shell.renderOrder=3;face.add(shell)}
+/* a sack of cash, stuffed so full the bills poke out, a dollar sign on both sides */
 const bagM=new THREE.MeshStandardMaterial({color:0x3a342c,roughness:.85}),billM=new THREE.MeshStandardMaterial({color:0x8c9a74,roughness:.6,emissive:0x3c4430,emissiveIntensity:.5,side:THREE.DoubleSide});
 const billGeo=new THREE.BoxGeometry(.17,.004,.08);
-const bags=[[2.5,-3.7],[3.75,-3.85]].map(([x,z],i)=>{
-  const g=new THREE.Group();g.position.set(x,-1.27,z);scene.add(g);
-  const sack=new THREE.Mesh(new THREE.SphereGeometry(.24,16,12),bagM);sack.scale.set(1,1.05,1);sack.castShadow=true;g.add(sack);
-  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.05,.11,.12,12),bagM);neck.position.y=.27;g.add(neck);
-  for(let j=0;j<6;j++){const b=new THREE.Mesh(billGeo,billM);const a=j/6*6.283+i;b.position.set(Math.cos(a)*.07,.34+Math.random()*.06,Math.sin(a)*.07);b.rotation.set(Math.random()*.6+.5,a,Math.random()*.8-.4);g.add(b)}
-  g.userData.home=g.position.clone();g.userData.hold=new THREE.Vector3(i?.55:-.55,-.05,.12);return g});
+function dollarTex(glow){const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');
+  x.fillStyle=glow?'#000':'#4a4034';x.fillRect(0,0,1024,512);
+  if(!glow){for(let i=0;i<512;i+=6){x.fillStyle='rgba(0,0,0,.14)';x.fillRect(0,i,1024,2)}for(let i=0;i<1024;i+=6){x.fillStyle='rgba(255,255,255,.05)';x.fillRect(i,0,2,512)}}
+  /* u=.25 faces the sack's front (+z), u=.75 its back */
+  x.fillStyle=glow?'#8fa070':'#d9e2c4';x.font='700 220px Georgia,Times New Roman,serif';x.textAlign='center';x.textBaseline='middle';
+  [256,768].forEach(px=>x.fillText('$',px,266));
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const sackM=new THREE.MeshStandardMaterial({map:dollarTex(0),emissive:0xffffff,emissiveMap:dollarTex(1),emissiveIntensity:.55,roughness:.9});
+/* it waits on a crate just inside the back door (door space, world units), high enough to be seen over the table */
+const CRX=.55,CRZ=.4,CRT=-.07,BAG=1.15,NECK=.33;
+const crate=new THREE.Mesh(new THREE.BoxGeometry(.5,CRT+1.5,.4),new THREE.MeshStandardMaterial({color:0x2a2119,roughness:.85}));
+doorPt(CRX,CRZ,crate.position).setY((CRT-1.5)/2);crate.rotation.y=-.35;crate.castShadow=crate.receiveShadow=true;scene.add(crate);
+const bag=new THREE.Group();doorPt(CRX,CRZ,bag.position).setY(CRT+.24*1.05*BAG);bag.scale.setScalar(BAG);scene.add(bag);
+{const sack=new THREE.Mesh(new THREE.SphereGeometry(.24,32,20),sackM);sack.scale.set(1,1.05,1);sack.castShadow=true;bag.add(sack);
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.05,.11,.12,12),bagM);neck.position.y=.27;bag.add(neck);
+ for(let j=0;j<6;j++){const b=new THREE.Mesh(billGeo,billM);const a=j/6*6.283;b.position.set(Math.cos(a)*.07,.34+Math.random()*.06,Math.sin(a)*.07);b.rotation.set(Math.random()*.6+.5,a,Math.random()*.8-.4);bag.add(b)}
+ bag.userData.home=bag.position.clone()}
 /* a few bills already spilled on the floor */
 for(let j=0;j<7;j++){const b=new THREE.Mesh(billGeo,billM);b.position.set(2.4+Math.random()*1.6,-1.495,-3.4-Math.random()*.8);b.rotation.y=Math.random()*3;scene.add(b);b.userData.floorBill=1}
-const bagW=new THREE.Vector3();
 
 /* three doors: behind the client's chair. Door 01 is on the left once he turns around */
 const DZ=12,doorX=[3.3,0,-3.3];
@@ -1336,15 +1460,21 @@ function key(i,t,outP,outL){
     const y=.9+.42*up,z=2.15+.15*up+3.05*walk;outP.set(0,y,z);
     const ly=.97+(.4-.97)*turn,dx=doorX[G.verdict]*(cam.aspect>1.1?.3:.62)*walk;
     outL.set(Math.sin(a)*4+dx,ly,z-Math.cos(a)*4);return}
-  if(i===2){
-    const k=sm(cl(t/.6))*(cam.aspect>1.1?1:.55);outP.set(3.95-1.15*k,1.05-.12*k,1.6-1.22*k);
-    /* the bottle sits right of the copy on wide screens, centred on narrow ones */
-    oc.set(1.78,.3,-.5);of.subVectors(oc,outP);const d=of.length();of.normalize();orr.crossVectors(of,UP).normalize();
-    const sh=cam.aspect>1.1?.42*d*.4452*cam.aspect:0;outL.copy(oc).addScaledVector(orr,-sh);return;
+  if(i===2){/* in close on the bottle, then down onto the spilled pills */
+    const nw=cam.aspect>1.1,far=nw?1:Math.max(1,.72/cam.aspect),k1=sm(cl(t/.16)),k2=sm(cl((t-.54)/.16));
+    outP.set(3.95,1.05,1.6);oc.set(1.78,.3,-.5);
+    pA.copy(PB).setY(.13);pB.copy(CD).multiplyScalar(Math.cos(.36)).setY(Math.sin(.36)).multiplyScalar(.8*far).add(pA);
+    outP.lerp(pB,k1);oc.lerp(pA,k1);
+    pA.copy(PB).addScaledVector(FD,.24).addScaledVector(CD,.06).setY(.02);pB.copy(CD).multiplyScalar(Math.cos(.55)).setY(Math.sin(.55)).multiplyScalar(.66*far).add(pA);
+    outP.lerp(pB,k2);oc.lerp(pA,k2);
+    /* the bottle sits right of the copy on wide screens, below it on narrow ones */
+    of.subVectors(oc,outP);const d=of.length();of.normalize();orr.crossVectors(of,UP).normalize();
+    const sh=nw?.42*d*.4452*cam.aspect:0;outL.copy(oc).addScaledVector(orr,-sh);
+    if(!nw)outL.addScaledVector(pB.crossVectors(orr,of),.5*d*.4452*cl(k1+k2));return;
   }
   outP.copy(K[i][0]);outL.copy(K[i][1]);
 }
-const oc=V(),of=V(),orr=V(),UP=V(0,1,0);
+const oc=V(),of=V(),orr=V(),UP=V(0,1,0),pA=V(),pB=V();
 /* confession to diagnosis: circle round the client, look him in the face, then turn into his eyes */
 const oa=V(),ob=V();
 function orbitIn(b,outP,outL){
@@ -1375,6 +1505,18 @@ comp.addPass(film);comp.addPass(new OutputPass());
 
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight)});
 
+/* hands into the lap the way people do it: lifted off the table, drawn back over the edge (to M, above the lap), then lowered.
+   The forearm clears the edge because the wrist is already up before it comes back */
+const _lu=new THREE.Vector3();
+function toLap(S,E,M,u){if(u<=0)return S;if(u>=1)return E.clone();_lu.copy(S);_lu.y=Math.max(S.y,M.y);
+  return u<.3?S.lerp(_lu,sm(u/.3)):u<.65?_lu.lerp(M,sm((u-.3)/.35)).clone():M.lerp(E,sm((u-.65)/.35))}
+/* his right hand between a grip on the door (K) and the sack (S), by way of a point out past the door's free edge and a
+   little behind it (n: off the far face), so his forearm never wraps round the door; and the same way back */
+const _ke=new THREE.Vector3();
+function knobToSack(K,n,S,r){backDoor.userData.leaf.localToWorld(_ke.set(.8,0,0));_ke.addScaledVector(n,.15);_ke.y=K.y;
+  return r<.2?K.clone().lerp(_ke,sm(r/.2)):_ke.clone().lerp(S,sm((r-.2)/.8))}
+const edgeToSack=knobToSack;
+const ray=new THREE.Raycaster(),_tg=new THREE.Vector3(),_kd=new THREE.Vector3();
 const clock=new THREE.Clock(),ease=(a,b,k)=>a+(b-a)*k,cl=x=>Math.min(1,Math.max(0,x)),sm=x=>x*x*(3-2*x);
 let mx=0,my=0,lampA=1,last=0;
 function tickF(){
@@ -1383,7 +1525,7 @@ function tickF(){
   /* where the camera should be: this chapter's key, easing into the next near the end */
   key(ci,ct,tp,tl);
   const QZ=G.qz||0;
-  if(ci<K.length-1&&ci!==PROC&&ci!==PROC-1){const b=ci===1?sm(cl((QZ-.93)/.07)):ci===4?sm(cl(((G.rz||0)-.94)/.06)):ci===2?sm(cl((ct-.88)/.12)):ci===3?sm(cl((ct-.8)/.2)):sm(cl((ct-.62)/.38));if(b>0){if(ci===0)orbitIn(b,tp,tl);else{key(ci+1,0,np,nl);tp.lerp(np,b);tl.lerp(nl,b)}}}
+  if(ci<K.length-1&&ci!==PROC&&ci!==PROC-1){const b=ci===1?sm(cl((QZ-.93)/.07)):ci===4?sm(cl(((G.rz||0)-.94)/.06)):ci===2?sm(cl((ct-.9)/.1)):ci===3?sm(cl((ct-.8)/.2)):sm(cl((ct-.62)/.38));if(b>0){if(ci===0)orbitIn(b,tp,tl);else{key(ci+1,0,np,nl);tp.lerp(np,b);tl.lerp(nl,b)}}}
   /* question cards: zoom in on the first, glide to the second, pull back out */
   const zw=ci===1?sm(cl((QZ-.03)/.09))*(1-sm(cl((QZ-.9)/.06))):0,zs=sm(cl((QZ-.49)/.1));
   if(zw>0){
@@ -1408,7 +1550,7 @@ function tickF(){
     zp.set(px,py+.02,DZ-.06-d);zl.set(px,py-.1*d*TAN24,DZ);tp.lerp(zp,dzw);tl.lerp(zl,dzw);plateLight.position.set(px,py+.25,DZ-1.1);
   }
   plateLight.intensity=ease(plateLight.intensity,dzw*3.5,.1);
-  const zmax=Math.max(zw,rzw,dzw);tp.x+=mx*.35*(1-zmax*.9);tp.y+=my*.2*(1-zmax*.9);
+  const pz=ci===2?sm(cl(ct/.16))*(1-sm(cl((ct-.9)/.1))):0,zmax=Math.max(zw,rzw,dzw,pz);tp.x+=mx*.35*(1-zmax*.9);tp.y+=my*.2*(1-zmax*.9);
   const k=still?1:(ci===PROC?.2:.055);
   camPos.lerp(tp,k);camLook.lerp(tl,k);cam.position.copy(camPos);cam.lookAt(camLook);
   /* the camera is the client's eyes in some shots: then only his head steps aside, his hands stay on the desk.
@@ -1437,64 +1579,146 @@ function tickF(){
   const GU=genma.userData;
   if(GU.real&&ci<=3){const c1=cards[1].position,c0=cards[0].position;
     /* in the pill shot both men rest their hands in their laps, so no arm reaches in from outside the frame */
-    const lap=ci===2?sm(cl(ct/.08))*(1-sm(cl((ct-.9)/.1))):0;
-    const tL=GU.P(.3,.24,.92).lerp(V(c1.x-.03,.05,c1.z-.56),deal).lerp(GU.P(.2,-.04,.42),lap),tR=GU.P(-.3,.24,.92).lerp(V(c0.x+.03,.05,c0.z-.56),deal).lerp(GU.P(-.2,-.04,.42),lap);
-    armsTo(GU.B,GU.D,GU.P,[tL,tR],GU.rest);
+    const lapT=ci===2?sm(cl(ct/.08))*(1-sm(cl((ct-.9)/.1))):0;GU.lapE=still||GU.lapE===undefined?lapT:ease(GU.lapE,lapT,.06);
+    const lap=Math.abs(GU.lapE-lapT)<.002?lapT:GU.lapE;
+    const tL=toLap(GU.P(.3,.24,.92).lerp(V(c1.x-.03,.05,c1.z-.56),deal),GU.P(.2,-.04,.42),GU.P(.2,.55,.42),lap),tR=toLap(GU.P(-.3,.24,.92).lerp(V(c0.x+.03,.05,c0.z-.56),deal),GU.P(-.2,-.04,.42),GU.P(-.2,.55,.42),lap);
+    /* while the hands drop past the table edge into the lap, the fingers tip down so they don't sweep through the wood */
+    const p3=cl((lap-.65)/.35),dn=sm(cl(p3/.35))*(1-sm(cl((p3-.8)/.2)));
+    armsTo(GU.B,GU.D,GU.P,[tL,tR],GU.rest,dn);
     const CU=client.userData;if(CU.real&&CU.lap!==lap){CU.lap=lap;
-      armsTo(CU.B,CU.D,CU.P,[CU.P(.92,.3,1.05).lerp(CU.P(.2,-.04,.42),lap),CU.P(-.92,.3,1.05).lerp(CU.P(-.2,-.04,.42),lap)],CU.rest)}}
+      armsTo(CU.B,CU.D,CU.P,[toLap(CU.P(.92,.3,1.05),CU.P(.2,-.04,.42),CU.P(.2,.6,.42),lap),toLap(CU.P(-.92,.3,1.05),CU.P(-.2,-.04,.42),CU.P(-.2,.6,.42),lap)],CU.rest,dn)}}
   dealHands.forEach((h,i)=>{h.visible=!GU.real&&deal>.01&&zw<.5;if(!h.visible)return;const c=cards[i].position;
     h.position.set(c.x+(i?.06:-.06),.045,c.z-.52-(1-deal)*.9);h.lookAt(c.x,.045,c.z+2);poseHand(h,.12)});
 
-  /* hands grab for the bottle, it shakes, tips, and the pills spill */
+  /* hands grab for the bottle, it shakes, falls over, the cap pops off and rolls away, and the pills spill */
   const T=still?0:t,grab=ci===2?ct:ci>2?1:0;
-  const fight=sm(cl((grab-.25)/.15))*(1-sm(cl((grab-.5)/.08)));
-  const spill=ci===2?sm(cl((ct-.5)/.2)):ci>2?1:0;
-  bottle.rotation.z=ease(bottle.rotation.z,spill*Math.PI/2*.98+Math.sin(T*7.3)*.09*fight,.12);
-  bottle.rotation.x=ease(bottle.rotation.x,Math.sin(T*9.1+1)*.08*fight,.12);
-  bottle.position.set(1.95+Math.sin(T*5.7)*.035*fight,spill*.15,-.45+Math.cos(T*6.4)*.03*fight);
+  const fight=sm(cl((grab-.3)/.12))*(1-sm(cl((grab-.5)/.08)));
+  const fall=ci===2?Math.pow(cl((ct-.5)/.1),1.6):ci>2?1:0;
+  /* it tips over its rim on the FD side: base centre swings up to BR off the table */
+  const th=fall*Math.PI/2;bq1.setFromAxisAngle(AW,th);
+  bq2.setFromEuler(be.set(Math.sin(T*9.1+1)*.07*fight,0,Math.sin(T*7.3)*.08*fight));bottle.quaternion.copy(bq1).multiply(bq2);
+  bottle.position.copy(PIV).addScaledVector(FD,-BR*Math.cos(th)).setY(BR*Math.sin(th)).add(bv.set(Math.sin(T*5.7)*.008*fight,0,Math.cos(T*6.4)*.007*fight));
+  /* the hands hold the bottle as it shakes, not as it falls */
+  shq.copy(bq2);grabM.compose(bw.copy(PB).add(bv),shq,ONE);
+  /* the cap: on until the bottle lands, then pops off, rolls away from the camera in a curve and falls flat */
+  const cu=ci===2?cl((ct-.58)/.18):ci>2?1:0;
+  if(cu<=0){bottle.updateMatrixWorld();cap.position.copy(capOn).applyMatrix4(bottle.matrixWorld);cap.quaternion.copy(bottle.quaternion)}
+  else{const pop=sm(cl(cu/.15)),v=cl((cu-.15)/.85),L=.3,ss=L*(1-(1-v)*(1-v)),Rc=L/1.2,ph=ss/Rc,tilt=sm(cl((v-.72)/.28));
+    cap.position.copy(PIV).addScaledVector(FD,BH+CH/2+.045*pop).addScaledVector(AW,Rc*Math.sin(ph)).addScaledVector(FD,Rc*(1-Math.cos(ph)));
+    cap.position.y=CR*(1-tilt)+CH/2*tilt+Math.sin(pop*Math.PI)*.025;
+    bv.copy(AW).multiplyScalar(Math.cos(ph)).addScaledVector(FD,Math.sin(ph));/* heading */
+    bw.copy(AW).multiplyScalar(-Math.sin(ph)).addScaledVector(FD,Math.cos(ph));/* its axis */
+    bq1.setFromUnitVectors(UP,bw);bq2.setFromAxisAngle(bw,-ss/CR*(1-tilt*.6));bq3.setFromAxisAngle(bv,-tilt*Math.PI/2);
+    cap.quaternion.copy(bq3).multiply(bq2).multiply(bq1)}
+  bottle.updateMatrixWorld();cap.updateMatrixWorld();SB.copy(bottle.matrixWorld).invert();SC.copy(cap.matrixWorld).invert();
+  /* each hand closes round the body from the side: palm on the bottle, fingers wrapping round toward the camera side
+     until they touch it, every hand at its own height. They follow the bottle as it shakes */
   fightHands.forEach(h=>{const u=h.userData,i=u.i;
-    const reach=ci===2?sm(cl((ct-.08-i*.045)/.14))*(1-sm(cl((ct-.54-i*.02)/.14))):0;
+    const reach=ci===2?sm(cl((ct-.16-i*.04)/.12))*(1-sm(cl((ct-.46-i*.02)/.08))):0;
     h.visible=reach>.01;if(!h.visible)return;
-    hc.set(bottle.position.x,.47,bottle.position.z);hv.copy(u.dir);
-    const tug=fight*(Math.sin(T*6+i*1.9)*.025+Math.sin(T*13.7+i)*.01);
-    hw.copy(hc).addScaledVector(hv,.2+tug);hw.y=.66;h.position.lerpVectors(u.home,hw,reach);h.lookAt(hc.x-hv.x*.06,.42,hc.z-hv.z*.06);
-    poseHand(h,sm(cl((reach-.8)/.2))*(1-sm(cl((ct-.5)/.06)))*.55)});
-  /* pills: the ones a hand took are gone until you scroll back up */
+    hc.set(0,BH*.5,0).applyMatrix4(grabM);hv.copy(u.dir);
+    const tug=fight*(Math.sin(T*6+i*1.9)*.006+Math.sin(T*13.7+i)*.003);
+    bv.crossVectors(UP,hv);if(bv.dot(CD)<0)bv.negate();bw.copy(bv).multiplyScalar(Math.cos(.3)).addScaledVector(UP,-Math.sin(.3));
+    fm4.makeBasis(fx.crossVectors(hv,bw),hv,bw);fq.setFromRotationMatrix(fm4).premultiply(shq);
+    hw.copy(hv).multiplyScalar(BR+.027+tug).addScaledVector(bw,-.02).setY([.085,.11,.07][i]).applyMatrix4(grabM);
+    h.position.copy(u.home);h.lookAt(hc);h.quaternion.slerp(fq,sm(reach));h.position.lerpVectors(u.home,hw,reach);
+    poseHand(h,.12+sm(cl((reach-.7)/.3))*(1-sm(cl((ct-.46)/.04)))*.95,true)});
+  /* pills: tumble out of the open mouth once the cap is off; the ones a hand took are gone until you scroll back up */
   if(ci<2)pills.forEach(p=>{p.userData.gone=p.userData.held=false});
-  pills.forEach(p=>{if(p.userData.held)return;if(p.userData.gone){p.visible=false;return}
-    const s=cl((spill-p.userData.del)/(1-p.userData.del));p.visible=s>0;
-    p.position.set(1.95+(p.userData.to.x-1.95)*s,.2*(1-s)+.022*s+Math.sin(s*Math.PI)*.12,-.45+(p.userData.to.z+.45)*s);p.rotation.set(Math.PI/2,p.userData.rz*s,0)});
-  /* hands sneak into frame to steal a pill */
-  const sneaky=ci===2&&ct>.66&&!still;
+  const spill=ci===2?cl((ct-.6)/.12):ci>2?1:0;
+  pills.forEach(p=>{const U=p.userData;if(U.held)return;if(U.gone){p.visible=false;return}
+    const s=sm(cl((spill-U.del*.55)/.45));U.s=s;p.visible=s>0;if(!p.visible)return;
+    bv.copy(MOUTH).addScaledVector(FD,-.03).setY(BR*.8);p.position.lerpVectors(bv,U.to,s);p.position.y+=Math.sin(s*Math.PI)*.02;
+    p.rotation.set(Math.PI/2+(1-s)*U.tx,0,U.yaw+(1-s)*U.tx*.6)});
+  /* hands sneak into frame to steal a pill, from anywhere but behind the camera. The first comes as soon as the cap lands;
+     all of them pull back out of frame (env) before the camera leaves the close-up, so no sleeve end is ever seen */
+  const sneaky=ci===2&&ct>.71&&ct<.85&&!still,env=ci===2?sm(cl((ct-.69)/.03))*(1-sm(cl((ct-.85)/.05))):0;
+  const busy=sneakHands.some(o=>o.userData.s.on);
   sneakHands.forEach(h=>{const S=h.userData.s;
     if(!S.on){h.visible=false;
-      if(!sneaky||Math.random()>dt*.45)return;
-      const free=pills.filter(p=>p.visible&&!p.userData.gone&&!p.userData.held&&!sneakHands.some(o=>o.userData.s.pill===p));
-      if(pills.filter(p=>p.userData.gone).length>=11||!free.length)return;
-      const p=free[Math.floor(Math.random()*free.length)];const a=-2.55+Math.random()*2.5;
-      Object.assign(S,{on:true,t0:t,P:2.3+Math.random()*1.3,pill:p,took:false});S.home.set(p.position.x+Math.cos(a)*2.5,.75,p.position.z+Math.sin(a)*2.5);
+      if(!sneaky||(busy&&Math.random()>dt*1.1))return;
+      const free=pills.filter(p=>p.visible&&p.userData.s>=1&&!p.userData.gone&&!p.userData.held&&!sneakHands.some(o=>o.userData.s.pill===p));
+      if(pills.filter(p=>p.userData.gone).length>=15||!free.length)return;
+      const p=free[Math.floor(Math.random()*free.length)],a=Math.PI*(.05+Math.random()*.9);
+      Object.assign(S,{on:true,t0:t,P:1.8+Math.random()*.9,pill:p,took:false});
+      S.home.copy(p.position).addScaledVector(FD,Math.cos(a)*2).addScaledVector(AW,Math.sin(a)*2).setY(.95);
     }
     const p=S.pill,u=(t-S.t0)/S.P;
-    if(u>=1||(!sneaky&&!S.took)){if(S.took){p.userData.held=false;p.userData.gone=true}S.on=false;S.pill=null;h.visible=false;return}
-    const reach=u<.4?sm(u/.4):u<.5?1:u<.8?1-sm((u-.5)/.3):0;
-    hv.subVectors(S.home,p.position).setY(0).normalize();
-    if(!S.took){S.tc.copy(p.position);S.tw.copy(p.position).addScaledVector(hv,.16).setY(.075)}
-    h.position.lerpVectors(S.home,S.tw,reach);h.lookAt(S.tc.x,0,S.tc.z);h.visible=reach>.01;
-    poseHand(h,u<.38?0:sm(cl((u-.38)/.1))*.95);
-    if(!S.took&&u>.45){S.took=true;p.userData.held=true}
+    if(u>=1||env<=0){if(S.took){p.userData.held=false;p.userData.gone=true}S.on=false;S.pill=null;h.visible=false;return}
+    const reach=(u<.4?sm(u/.4):u<.5?1:u<.8?1-sm((u-.5)/.3):0)*env;
+    const U=h.userData;
+    /* where thumb and index tip meet at the pinch grip, in the hand's own space */
+    if(!U.pl&&U.real){U.grip=-1;poseHand(h,PG);U.pl=h.worldToLocal(pinch(h,new THREE.Vector3()));U.grip=-1}
+    if(!S.took){S.tc.copy(p.position);hv.subVectors(S.home,p.position).setY(0).normalize();
+      /* it comes in tilted down and stops where the pill sits between thumb and index tip */
+      h.position.set(0,0,0);h.lookAt(-hv.x*Math.cos(.35),-Math.sin(.35),-hv.z*Math.cos(.35));S.qa=(S.qa||new THREE.Quaternion()).copy(h.quaternion);
+      S.tw.copy(S.tc).setY(PR+.005);if(U.pl)S.tw.sub(bw.copy(U.pl).multiply(h.scale).applyQuaternion(S.qa));else S.tw.addScaledVector(hv,.1).setY(.05)}
+    h.quaternion.copy(S.qa);h.position.lerpVectors(S.home,S.tw,reach);h.visible=reach>.01;
+    poseHand(h,u<.36?.15:.15+sm(cl((u-.36)/.1))*(PG-.15),true);
+    if(!S.took&&u>.45&&reach>.9){S.took=true;p.userData.held=true}
     if(S.took){pinch(h,p.position);p.visible=reach>.05}
   });
 
   /* doors */
-  const setDoor=(d,aim)=>{const u=d.userData;u.open=ease(u.open,aim,.06);u.hinge.rotation.y=-u.open*1.35;u.lightM.opacity=.4+u.open*.6;u.pl.intensity=u.open*6};
-  const RI=ci===3?G.rich||0:0;setDoor(backDoor,ci===3?sm(cl(RI/.25)):ci>3&&ci<6?.2:0);
-  /* the man in the back: grins, scoops up both sacks, and slithers out the back door */
-  const grabC=ci===3?sm(cl((RI-.12)/.25)):ci>3?1:0,steal=ci===3?sm(cl((RI-.38)/.55)):ci>3?1:0,wig=Math.sin(steal*Math.PI*3);
-  thief.position.set(3.1+steal*1.3+wig*.18,-.95-.22*Math.sin(grabC*Math.PI),-4.2-steal*.9);
-  thief.rotation.set(0,-.45*steal,wig*.12);thief.visible=ci===3&&RI>.002&&steal<.98;
-  grinM.opacity=still?1:.75+.25*Math.sin(t*3.1);
-  thief.updateMatrixWorld();
-  bags.forEach(b=>{bagW.copy(b.userData.hold);thief.localToWorld(bagW);b.position.lerpVectors(b.userData.home,bagW,sm(cl((grabC-.45)/.55)));b.visible=ci<3||(ci===3&&(RI<=.002||thief.visible))});
+  const setDoor=(d,aim)=>{const u=d.userData;u.open=ease(u.open,aim,.06);u.hinge.rotation.y=u.dir*u.open*1.35;u.lightM.opacity=.4+u.open*.6;u.pl.intensity=u.open*6};
+  /* the man at the back door. He pulls it open by its far knob to 35 degrees and lets go; it drifts on to 50. He leans in
+     through the gap and takes the sack with both hands, steps back with it, grips the door by its edge, pulls it part way
+     and lets it swing shut. He never crosses the doorway, and the wall hides the half of him beside it.
+     R eases toward the scroll in time, so a fast scroll can't rush him; it starts from the end of the scene when you
+     come back up into it */
+  {const U=backDoor.userData,RT=ci===3?G.rich||0:ci>3?1:0;
+   U.rE=ci!==3||still||U.rE===undefined?RT:ease(U.rE,RT,.05);const R=U.rE;
+   const A=sm(cl((R-.05)/.19)),In=sm(cl((R-.3)/.16)),got=R>.46,Out=sm(cl((R-.52)/.16)),Cl=sm(cl((R-.72)/.2)),
+     drift=sm(cl((R-.35)/.035)),/* once his hand is clear of it, and before he leans in */ang=.61*A+.26*drift-.87*Cl;
+   if(ci===3){U.open=ang/1.35;U.hinge.rotation.y=ang;U.lightM.opacity=.4+.6*ang/.87;U.pl.intensity=6*ang/.87}
+   else setDoor(backDoor,ci>3&&ci<6?.2:0);
+   const TU=thief.userData;thief.visible=ci===3&&R>.04&&R<.95;
+   /* he backs off as the door swings toward him, well clear of its edge. To reach, his hand leaves the knob first (reach)
+      and his body follows once the arm is clear (bodyIn): forward past the door's edge, then toward the gap, so his arm
+      comes through it rather than past the frame. On the way out the other way round. He comes forward a little to
+      pull the door to, and stays behind it as it shuts */
+   const bodyIn=sm(cl((In-.55)/.45)),outStep=sm(cl((Out-.25)/.5)),pull=sm(cl(Cl/.45)),rel=sm(cl((Cl-.45)/.25)),
+     reach=In*(1-sm(cl((Out-.55)/.45))),lean=bodyIn*(1-sm(cl(Out/.75))),
+     Z=-.85-(1-(1-A)*(1-A))+.8*bodyIn-.8*outStep+.3*pull,X=.9-.22*sm(cl((In-.5)/.5))*(1-sm(cl(Out/.35))),
+     bump=x=>Math.sin(Math.PI*x),walk=Math.max(bump(A),bump(In),bump(Out),bump(pull));
+   doorPt(X,Z,thief.position).setY(FLOOR+1.3-.06-.12*lean-walk*.02);thief.rotation.set(0,-.35,0);thief.updateMatrixWorld(true);
+   /* the sack's neck: on the crate, lifted a touch as he grips it, drawn straight back through the gap, then to his side */
+   const lift=sm(cl((R-.46)/.06))*.06;doorPt(CRX,CRZ,_tf).setY(bag.userData.home.y+NECK+lift);
+   if(got){doorPt(CRX,-.55,_th).setY(_tf.y);if(Out<.5)_tf.lerp(_th,sm(Out/.5));else{_tf.copy(_th);_tf.lerp(thief.localToWorld(bv.set(.55,.62,.12)),sm((Out-.5)/.5))}}
+   if(thief.visible&&TU.B){
+     U.hinge.updateMatrixWorld(true);
+     /* n: off the door's far face; kx: along it toward the hinge */
+     bw.set(0,0,-1).transformDirection(U.hinge.matrixWorld);const kx=new THREE.Vector3(-1,0,0).transformDirection(U.hinge.matrixWorld);
+     const S=_tf.clone().addScaledVector(DRw,-.1).setY(_tf.y-.02),rest=thief.localToWorld(new THREE.Vector3(-.5,.45,.12));
+     let hR,dR;
+     if(!(Out>0)){/* the far knob, then round the door's edge to the sack */
+       U.bk.getWorldPosition(_tg).addScaledVector(bw,.095);hR=knobToSack(_tg,bw,S,reach);
+       dR=reach<.15?kx.lerp(bw,sm(reach/.15)).normalize():bw.clone().lerp(_kd.set(0,-1,0),sm(cl((reach-.15)/.45))).normalize()}
+     else{/* back from the sack to the door's edge, fingers round it; pull it to, let go */
+       U.leaf.localToWorld(_tg.set(.665,.1,0));hR=edgeToSack(_tg,bw,S,reach).lerp(rest,rel);
+       dR=bw.clone().lerp(_kd.set(0,-1,0),sm(cl((reach-.15)/.45))).lerp(_kd.set(0,-1,.2),rel).normalize()}
+     /* once he has it, the sack (and its neck) follows his left fist */
+     const L=reach>0||got?_tf.clone():null;
+     const hL=L?(got?L:thief.localToWorld(bv.set(.5,.45,.12)).lerp(L,In)):null;
+     /* those are where his palms go: the wrist sits half a palm back along the fingers */
+     const PALM=TU.palm||(TU.palm=wp(TU.B.L_Hand,new THREE.Vector3()).distanceTo(wp(TU.B.L_Finger2,new THREE.Vector3()))*.55);
+     const dL=TU.D(.08,-1,.3).normalize();hR.addScaledVector(dR,-PALM);if(hL)hL.addScaledVector(dL,-PALM*reach);
+     const trav=A+.83*(In+Out)+.3*pull;
+     thiefPose(thief,{phase:trav/1.2*Math.PI*2,step:walk*.22,wide:.17,fz:.05*lean,lean:.25+.75*lean,look:9-4*lean,armX:.5,armY:.45,armZ:.12,
+       hands:[hL||thief.localToWorld(bv.set(.5,.45,.12)),hR],
+       /* reaching through the gap, his left elbow drops and tucks in rather than swing out into the frame;
+          his right, on the door's side, stays down and in all along */
+       pole:[TU.D(.7-.6*reach,-.1-.9*reach,-1+.4*reach),TU.D(.25,-1,-.3)],hdir:[dL,dR]});
+     /* the sack hangs from his left palm */
+     if(got){wp(TU.B.L_Hand,bag.position).add(wp(TU.B.L_Finger2,_th)).multiplyScalar(.5);bag.position.y-=NECK}}
+   if(!got||!thief.visible)bag.position.copy(bag.userData.home);
+   bag.rotation.y=Math.atan2(cam.position.x-bag.position.x,cam.position.z-bag.position.z);
+   bag.visible=ci<3||(ci===3&&R<.93);
+   /* his glow shows only where you could see his face: turned your way, and not behind the door or the wall */
+   if(thief.visible){face.getWorldPosition(_tf);face.getWorldDirection(_th);const fd=_tf.distanceTo(cam.position);
+     const look=-_th.dot(bv.subVectors(_tf,cam.position).normalize());
+     ray.set(cam.position,bv);ray.far=fd-.05;const hid=ray.intersectObjects([U.leaf,...U.parts,crate],false).length>0;
+     U.fv=ease(U.fv||0,hid?0:1,.25);grinM.opacity=U.fv*sm(cl((look-.15)/.35))*(still?1:.82+.18*Math.sin(t*3.1))}}
   doors.forEach((d,i)=>{let a=0;if(ci===4&&i===2)a=sm(cl(ct/.35));if(ci===5){const O=G.oath||0,[sa,se]=dSeg[i],sp=(O-sa)/(se-sa);a=O>=dSeg[2][1]?(i===2?1:.45):sp>=1?.45:sp>0?.45*sm(cl((sp-.8)/.2)):0}if(ci===6&&i===1)a=1;setDoor(d,a);
     const rise=ci===4?(i===2?sm(cl(ct/.18)):0):ci===5?sm(cl(((G.oath||0)-.06)/.08)):ci>5?1:0;
     d.userData.rise=still?rise:ease(d.userData.rise,rise,.07);d.position.y=-1.5-(1-d.userData.rise)*2.9;
